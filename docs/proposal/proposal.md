@@ -7,14 +7,14 @@
 
 ## SECTION A
 
-|                     |                   |
-|---------------------|-------------------|
-|Project Title:       | xxxxxx            |
-|Student 1 Name:      | xxxxxx            |
-|Student 1 ID:        | xxxxxx            |
-|Student 2 Name:      | xxxxxx            |
-|Student 2 ID:        | xxxxxx            |
-|Project Supervisor:  | xxxxxx            |
+|                     |                         |
+|---------------------|-------------------------|
+|Project Title:       | TempoTalk               |
+|Student 1 Name:      | Octavian Tiolan         |
+|Student 1 ID:        | 18454112                |
+|Student 2 Name:      | Nikita Anthony Goryachuk|
+|Student 2 ID:        | 20434592                |
+|Project Supervisor:  | Gareth Jones            |
 
 > Ensure that the Supervisor formally agrees to supervise your project; this is only recognised once the
 > Supervisor assigns herself/himself via the project Dashboard.
@@ -33,11 +33,12 @@
 
 ### Introduction
 
-> Describe the general area covered by the project.
+For our final year project, we will be creating a chatbout which reads and analyses a users input and recommends songs to them based on their perceived mood.
 
 ### Outline
 
-> Outline the proposed project.
+In recent years, AI has seen a large boom in popularity with the advent of applications like ChatGPT making chatbots and AI more accessible to the greater public, bringing forth a great deal of innovation and experimentation in the field. Many companies have caught wind of this AI boom and worked to incorporate them in their business, and many of them have experienced great success with it. One example would be "My AI" the conversational chatbot recently added to Snapchat in Febuary 2023 to great international success. Seeing the success of other AI and chatbot projects, we decided to create our own using the Wit.ai model and Spotify API to connect it to its vast library of songs and artists.
+
 
 ### Background
 
