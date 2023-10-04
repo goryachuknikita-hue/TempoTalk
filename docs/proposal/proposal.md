@@ -33,7 +33,7 @@
 
 ### Introduction
 
-For our final year project, we will be creating a chatbout which reads and analyses a users input and recommends songs to them based on their perceived mood.
+> For our final year project, we will be creating a chatbot which reads and analyses a users input and recommends songs to them based on their perceived mood.
 
 ### Outline
 
