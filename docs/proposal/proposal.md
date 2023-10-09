@@ -70,15 +70,14 @@
 
 ### Learning Challenges
 
-> The 2 main things that we will have to learn when working on this project is creating natual language processing models and machine learning models. This is something that neither of us have done and will be something that we will have to learn. We will have to learn on how to create these models and how to train our AI chatbot with these models to give the best possible responses and experience for the user.
+>The 2 main things that we will have to learn when working on this project is creating natual language processing models and machine learning models. This is something that neither of us have done and will be something that we will have to learn. We will have to learn on how to create these models and how to train our AI chatbot with these models to give the best possible responses and experience for the user.
 
-Another learning challenge that we will come accross is data handling. This is organizing our data into our database and undertsand the patterns and comminalities in the data.
+>Another learning challenge that we will come accross is data handling. This is organizing our data into our database and undertsand the patterns and comminalities in the data.
 
-Another learning challenge will be designing the chatbot. We have never designed a chatbot and so we will need to understand the user experience and user interface design rules for chatbots, how to integrate this wth the backend of our application and also how to handle different user intents when they conversate with our chatbot.
+>Another learning challenge will be designing the chatbot. We have never designed a chatbot and so we will need to understand the user experience and user interface design rules for chatbots, how to integrate this wth the backend of our application and also how to handle different user intents when they conversate with our chatbot.
 
 ### Breakdown of work
 
-> Clearly identify who will undertake which parts of the project.
 > Nikita Goryachuk
 
   1. API development & integration: Developing and using APIs to interact with the front-end, backend, databases and also the Spotify API.
