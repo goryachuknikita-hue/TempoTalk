@@ -1,9 +1,6 @@
 # School of Computing &mdash; Year 4 Project Proposal Form
 
-> Edit (then commit and push) this document to complete your proposal form.
-> Make use of figures / diagrams where appropriate.
->
-> Do not rename this file.
+
 
 ## SECTION A
 
@@ -16,19 +13,10 @@
 |Student 2 ID:        | 20434592                |
 |Project Supervisor:  | Gareth Jones            |
 
-> Ensure that the Supervisor formally agrees to supervise your project; this is only recognised once the
-> Supervisor assigns herself/himself via the project Dashboard.
->
-> Project proposals without an assigned
-> Supervisor will not be accepted for presentation to the Approval Panel.
+
 
 ## SECTION B
 
-> Guidance: This document is expected to be approximately 3 pages in length, but it can exceed this page limit.
-> It is also permissible to carry forward content from this proposal to your later documents (e.g. functional
-> specification) as appropriate.
->
-> Your proposal must include *at least* the following sections.
 
 
 ### Introduction
@@ -95,22 +83,4 @@
   1. Machine learning and natural language models: Both will be developing and integrating ML and NLP models for mood analysis and recommendation. Testing and training the models and AI overtime, ensuring continous improvement in the models for better recommendations.
   2. Version Control: We will both be regularly merging and reviewing each other's code to make sure everything is cohesive and works well together.
   3. Documentation: Both will be documenting there respect work regularly.
-
-#### Student 1
-
-> *Student 1 should complete this section.*
-
-#### Student 2
-
-> *Student 2 should complete this section.*
-
-## Example
-
-> Example: Here's how you can include images in markdown documents...
-
-<!-- Basically, just use HTML! -->
-
-<p align="center">
-  <img src="./res/cat.png" width="300px">
-</p>
 
