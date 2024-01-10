@@ -2,12 +2,10 @@ version: "3.1"
 
 stories:
 
-- story: happy path
+- story: random questions story
   steps:
-  - intent: greet
-  - action: utter_greet
-  - intent: mood_great
-  - action: utter_happy
+  - intent: ask_random_questions
+  - action: action_ask_random_questions
 
 - story: sad path 1
   steps:
