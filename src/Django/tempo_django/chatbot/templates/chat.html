@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat with TempoTalk</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h2>Chat with our Bot</h2>
+    <div id="chatbox">
+        <input type="text" id="userInput" placeholder="Say something...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+    <div id="response"></div>
+
+    <script>
+        function sendMessage() {
+            var userInput = document.getElementById('userInput').value;
+            document.getElementById('response').innerHTML += "<br>User: " + userInput;
+
+            $.post('/chat/', { message: userInput }, function(data) {
+                document.getElementById('response').innerHTML += "<br>Bot: " + data[0].text;
+            });
+        }
+    </script>
+</body>
+</html>
