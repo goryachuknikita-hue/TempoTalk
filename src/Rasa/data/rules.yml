@@ -12,12 +12,29 @@ rules:
 #  - intent: ask_random_questions
 #  - action: action_ask_random_questions
 
-- rule: Say goodbye anytime the user says goodbye
-  steps:
-  - intent: goodbye
-  - action: utter_goodbye
+  - rule: Say goodbye anytime the user says goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
 
-- rule: Say 'I am a bot' anytime the user challenges
-  steps:
-  - intent: bot_challenge
-  - action: utter_iamabot
+  - rule: Say 'I am a bot' anytime the user challenges
+    steps:
+      - intent: bot_challenge
+      - action: utter_iamabot
+
+  - rule: welcome user
+    conversation_start: true  # this rule only applies at the beginning of a conversation
+    steps:
+      - intent: open
+      - action: utter_welcome
+      - action: utter_ask_first_question
+
+  - rule: Ask second question after first question is answered
+    steps:
+    - intent: inform_first_answer 
+    - action: utter_ask_second_question    
+  
+  - rule: Ask third question after second question is answered
+    steps:
+    - intent: inform_second_answer
+    - action: utter_ask_third_question

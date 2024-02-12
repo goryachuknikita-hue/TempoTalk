@@ -7,6 +7,17 @@ stories:
 #  - intent: ask_random_questions
 #  - action: action_ask_random_questions
 
+- story: Complete question sequence
+  steps:
+  - action: utter_welcome
+  - action: utter_ask_first_question
+  - intent: inform_first_answer
+  - action: utter_ask_second_question
+  - intent: inform_second_answer
+  - action: utter_ask_third_question
+  - intent: inform_third_answer
+  - action: utter_goodbye
+
 - story: sad path 1
   steps:
   - intent: greet

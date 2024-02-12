@@ -16,6 +16,49 @@ nlu:
     - goodmorning
     - goodevening
     - good afternoon
+    - /greet
+
+- intent: open
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hello there
+    - good morning
+    - good evening
+    - moin
+    - hey there
+    - let's go
+    - hey dude
+    - goodmorning
+    - goodevening
+    - good afternoon
+    - /greet
+
+- intent: inform_first_answer
+  examples: |
+    - I like pop music the most.
+    - Definitely rock.
+    - I'm into jazz.
+    - Electronic music is my favorite.
+    - Classical music soothes me.
+
+- intent: inform_second_answer
+  examples: |
+    - My favorite artist is Ed Sheeran.
+    - I love listening to Adele.
+    - I can't get enough of the Beatles.
+    - Taylor Swift is my go-to.
+    - I mainly listen to Post Malone.
+
+- intent: inform_third_answer
+  examples: |
+    - I'm feeling a bit blue, so something calming.
+    - I want something to pump me up! Maybe something energetic?
+    - Something relaxing would be nice.
+    - I need happy music to improve my mood.
+    - I'd like to hear something inspirational.
+      
 
 - intent: goodbye
   examples: |
