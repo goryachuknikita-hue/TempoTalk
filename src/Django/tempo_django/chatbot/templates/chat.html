@@ -16,12 +16,28 @@
     <script>
         function sendMessage() {
             var userInput = document.getElementById('userInput').value;
+            // This appends the user's message to the response div to display it on the page.
+            // It will be displayed as User: <Text>
             document.getElementById('response').innerHTML += "<br>User: " + userInput;
 
             $.post('/chat/', { message: userInput }, function(data) {
+                console.log(data)
                 document.getElementById('response').innerHTML += "<br>Bot: " + data[0].text;
             });
         }
+        // This function is to trigger the dialogue of the chatbot when the webpage is loaded
+        function triggerRule(intentName) {
+            $.post('/trigger_rasa_rule/', { intent: intentName }, function(data) {
+                document.getElementById('response').innerHTML += "<br>Bot: " + data[0].text;
+            }).fail(function() {
+                document.getElementById('response').innerHTML += "<br>Bot: Failed to get a response";
+            });
+        }
+
+        $(document).ready(function() {
+            // Replace 'greet' with the intent that you want to trigger when the page loads
+            triggerRule('open');
+        });
     </script>
 </body>
 </html>

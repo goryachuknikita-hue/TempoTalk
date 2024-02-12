@@ -2,6 +2,9 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    # maps any requests that go to the /chat/ URL to the chatbot_response view from views.py. 
+    # This is the endpoint that the JavaScript $.post function sends data to.
     path('chat/', views.chatbot_response, name='chatbot_response'),
+    path('trigger_rasa_rule/', views.trigger_rasa_rule, name='trigger_rasa_rule'),
     path('', views.chat_view, name='chat_view'),
 ]
