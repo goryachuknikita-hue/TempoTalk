@@ -181,6 +181,46 @@ nlu:
      - You should try some more sports, it could be fun.
      - Try a little harder in school, it will pay off.
 
+- intent: inform_sixteenth_answer
+  examples: |
+     - I prefer the older movies.
+     - I love what's happening with modern cinema, the new movies are amazing
+     - I don't watch a lot of movies.
+     - I'm not a fan, all the new movies aren't tha great.
+     - I really don't like what modern films are doing.
+     - There are a few good movies, but it's mostly garbage.
+
+- intent: inform_seventeenth_answer
+  examples: |
+     - I slept really well last night, I felt very refreshed next morning.
+     - I didn't sleep well, I'm exhausted right now.
+     - I got some good sleep in, I was really tired the day before.
+     - I couldn't sleep at all last night.
+
+- intent: inform_eighteenth_answer
+  examples: |
+     - I saw [movie] recently, I can't stop thinking about how great it was.
+     - I saw [movie], it was easily the worst film I saw.
+     - I read [book], and it was the best book I've ever read.
+     - I read[book] and I really wish I hadn't.
+
+- intent: inform_nineteenth_answer
+  examples: |
+     - Pinaple on pizza is not that bad.
+     - I don't think [movie] is very good.
+     - Dogs really aren't that great.
+     - Getting married solves most of your problems.
+     - Having money really can make you happy.
+     - Not everyone should be a parent.
+
+- intent: inform_twentieth_answer
+  examples: |
+     - I'd say I'm pretty happy for the past week.
+     - I guess my past week wasn't great, I'm kinda sad.
+     - My past week was so very frustrating, I couldn't get anything to work right
+     - It's been a great week, I felt very relaxed throughout.
+     - I'm just glad it's over, I could barely make it through the week.
+
 - intent: goodbye
   examples: |
     - cu
