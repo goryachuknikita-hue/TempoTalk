@@ -4,41 +4,38 @@
 # See this guide on how to implement these action:
 # https://rasa.com/docs/rasa/custom-actions
 
-'''
+
 from rasa_sdk import Action
 from rasa_sdk.events import SlotSet
 import random
 
-class ActionAskRandomQuestions(Action):
+class ActionAskRandomQuestion(Action):
+
     def name(self):
         return "action_ask_random_questions"
 
     def run(self, dispatcher, tracker, domain):
-        questions = [
-            "What is your favorite color?",
-            "What is your hobby?",
-            "What is your favorite food?",
-            "Where are you from?",
-            "What is your favorite movie?"
-            # Add more questions as needed
-        ]
+        questions = {
+            "What's your favorite genre of music?": "inform_first_answer",
+            "Who is your favorite artist?": "inform_second_answer",
+            "What mood of music are you in the mood for right now?": "inform_third_answer",
+            "What's your favorite movie genre?": "inform_fouth_answer",
+            "Which book has impacted you the most?": "inform_fifth_answer"
+        }
 
-        selected_questions = random.sample(questions, 3)
+        asked_questions = tracker.get_slot('asked_questions') or []
 
-        for question in selected_questions:
+        available_questions = {q: i for q, i in questions.items() if q not in asked_questions}
+
+        if len(asked_questions) < 2:  # If less than 3 questions have been asked
+            question, intent = random.choice(list(available_questions.items()))
+            # Ask the next question
             dispatcher.utter_message(text=question)
-
-        return []
-
-
-class ActionCustomSessionStart(Action):
-    def name(self) -> str:
-        return "action_custom_session_start"
-
-    async def run(self, dispatcher: CollectingDispatcher, tracker, domain) -> List[EventType]:
-        # Any other things you want to initialize based on session start
-        dispatcher.utter_message(text="Hello! How are you feeling today?")
-
-        # Return an empty list of events since we've already sent the messages
-        return [SessionStarted()]
-'''
+            # Update the list of asked questions
+            asked_questions.append(question)
+            # Set the slots with the updated list and the next expected intent
+            return [SlotSet("asked_questions", asked_questions)]
+        else:
+            # If 3 questions have already been asked
+            dispatcher.utter_message(text="That's all for the random questions. Thank you!")
+            return [SlotSet("asked_questions", [])]  # Reset the asked_questions slot

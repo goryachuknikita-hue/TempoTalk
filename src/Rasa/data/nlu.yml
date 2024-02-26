@@ -37,7 +37,7 @@ nlu:
 
 - intent: inform_first_answer
   examples: |
-    - I like pop music the most.
+    - I like music the most.
     - Definitely rock.
     - I'm into jazz.
     - Electronic music is my favorite.
@@ -58,7 +58,32 @@ nlu:
     - Something relaxing would be nice.
     - I need happy music to improve my mood.
     - I'd like to hear something inspirational.
-      
+  
+- intent: inform_fourth_answer
+  examples: |
+    - I love comedy movies because they cheer me up.
+    - Action movies are the best, I like the adrenaline.
+    - I'm a huge fan of horror films, the scarier the better.
+    - Romantic movies are my favorite; I'm a hopeless romantic.
+    - Documentaries are my go-to, I enjoy learning new things.
+    - Science fiction movies blow my mind with their concepts.
+    - Dramas are great, I appreciate the deep storytelling.
+    - Animated movies are my favorite, they're fun and creative.
+    - I prefer indie films, they have unique stories.
+    - Thrillers always keep me on the edge of my seat.
+
+- intent: inform_fifth_answer      
+  examples: |
+    - "The Alchemist" by Paulo Coelho changed my perspective on life.
+    - "To Kill a Mockingbird" taught me so much about empathy and justice.
+    - "1984" by George Orwell really made me think about society.
+    - "The Catcher in the Rye" was a book I really identified with during my teenage years.
+    - "Pride and Prejudice" by Jane Austen is a book I keep coming back to.
+    - "Sapiens" by Yuval Noah Harari opened my eyes to the history of humankind.
+    - "Harry Potter" series was magical and got me into reading.
+    - "The Lord of the Rings" by J.R.R. Tolkien was an epic that influenced my love for fantasy.
+    - "The Power of Now" by Eckhart Tolle helped me understand the importance of mindfulness.
+    - "The Great Gatsby" by F. Scott Fitzgerald left a lasting impression on me about the American dream.
 
 - intent: goodbye
   examples: |

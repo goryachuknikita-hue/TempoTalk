@@ -9,11 +9,18 @@ intents:
   - mood_unhappy
   - bot_challenge
   - open
-  - inform
   - inform_first_answer
   - inform_second_answer
   - inform_third_answer
-  #- ask_random_questions
+  - inform_fourth_answer
+  - inform_fifth_answer
+
+slots:
+  asked_questions:
+    type: list
+    influence_conversation: false  # This does not influence the dialogue flow directly
+    mappings:
+      - type: custom # Indicates that you'll manage this slot with a custom action
 
 responses:
   utter_greet:
@@ -50,9 +57,8 @@ responses:
   utter_iamabot:
   - text: "I am a bot, powered by Rasa."
 
-#actions:
-#  - action_ask_random_questions
-#  - utter_greet
+actions:
+  - action_ask_random_questions
 
 session_config:
   session_expiration_time: 60
