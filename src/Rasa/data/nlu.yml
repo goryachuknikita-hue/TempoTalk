@@ -37,53 +37,149 @@ nlu:
 
 - intent: inform_first_answer
   examples: |
-    - I like music the most.
-    - Definitely rock.
-    - I'm into jazz.
-    - Electronic music is my favorite.
-    - Classical music soothes me.
+    - My day was good.
+    - I had a nice day today.
+    - My day was fine.
+    - My day was alright.
+    - I didn't have a great day.
+    - I had a bad day.
+    - Not too bad.
 
 - intent: inform_second_answer
   examples: |
-    - My favorite artist is Ed Sheeran.
-    - I love listening to Adele.
-    - I can't get enough of the Beatles.
-    - Taylor Swift is my go-to.
-    - I mainly listen to Post Malone.
+    - I snooze the alarm and go back to sleep.
+    - I get up and do some morning stretches.
+    - I immediately go to take a shower.
+    - I grab my phone and check my email.
+    - Usually, I go to the bathroom and start my routine.
+    - I go to brush my teeth.
+    - Generally, I get up and get dressed for the day.
+    - I always make my bed first, then I get started on my morning routine.
 
 - intent: inform_third_answer
   examples: |
-    - I'm feeling a bit blue, so something calming.
-    - I want something to pump me up! Maybe something energetic?
-    - Something relaxing would be nice.
-    - I need happy music to improve my mood.
-    - I'd like to hear something inspirational.
+    - I like to listen to music while exercising.
+    - I listen to music when I do chores.
+    - I like listening to music when I cook my meals.
+    - Definitely while I'm just sitting down and relaxing.
+    - I try listening to music to relax.
+    - I listen to music to help me focus on work.
   
 - intent: inform_fourth_answer
   examples: |
-    - I love comedy movies because they cheer me up.
-    - Action movies are the best, I like the adrenaline.
-    - I'm a huge fan of horror films, the scarier the better.
-    - Romantic movies are my favorite; I'm a hopeless romantic.
-    - Documentaries are my go-to, I enjoy learning new things.
-    - Science fiction movies blow my mind with their concepts.
-    - Dramas are great, I appreciate the deep storytelling.
-    - Animated movies are my favorite, they're fun and creative.
-    - I prefer indie films, they have unique stories.
-    - Thrillers always keep me on the edge of my seat.
+    - I drove to the coast and did some cliff diving, it was amazing.
+    - I got a new pet on a whim.
+    - I finally decided to get a tattoo.
+    - I gave my number to a stranger in a pub.
+    - I took a weekend holiday on a discount.
+    - I tried a new type of food, and I hated it.
+    - I went to see a horror movie, and I was so scared I couldn't sleep at all.
 
 - intent: inform_fifth_answer      
   examples: |
-    - "The Alchemist" by Paulo Coelho changed my perspective on life.
-    - "To Kill a Mockingbird" taught me so much about empathy and justice.
-    - "1984" by George Orwell really made me think about society.
-    - "The Catcher in the Rye" was a book I really identified with during my teenage years.
-    - "Pride and Prejudice" by Jane Austen is a book I keep coming back to.
-    - "Sapiens" by Yuval Noah Harari opened my eyes to the history of humankind.
-    - "Harry Potter" series was magical and got me into reading.
-    - "The Lord of the Rings" by J.R.R. Tolkien was an epic that influenced my love for fantasy.
-    - "The Power of Now" by Eckhart Tolle helped me understand the importance of mindfulness.
-    - "The Great Gatsby" by F. Scott Fitzgerald left a lasting impression on me about the American dream.
+     - Work's been good, I did some great stuff recently.
+     - Not bad, I had a lot of work to get through so I'm glad I was able to get it all done.
+     - Work was rough, I'm really tired right now.
+     - Great! I had a meeting with my boss recently, and they're giving me a raise!
+     - I just quit my job.
+     - It was alright, we had a lot of work to get through, but at least I don't have to do it anymore.
+     - Awful, I had so much stuff to get through and I'm exhausted.
+
+- intent: inform_sixth_answer
+  examples: |
+     - I tap my feet all the time without realising it.
+     - I don't really have any habits.
+     - I doodle and draw on every piece of paper I get.
+     - Every time I get a coin, I flip it at least once.
+     - I braid my hair whenever I get bored.
+     - Whenever I bake something, I do a sign of the cross before I put it in the oven.
+
+- intent: inform_seventh_answer
+  examples: |
+     - Just keep swimming.
+     - Every day is a day you can me better.
+     - Just keep going, the weekend will be here soon.
+     - If you make it through this, you can go back to bed.
+     - Never stop improving yourself.
+     - Get that paper.
+     - All you need is love.
+     - Rage against the machine.
+
+- intent: inform_eighth_answer
+  examples: |
+     - I can't afford rent.
+     - I should try to eat healthier.
+     - I wonder how my parents are doing.
+     - Is it warm enough for me to start wearing lighter clothes?
+     - Where do I go for my holidays?
+     - I should probably book a check-up with the doctor.
+     - Can I afford a new phone?
+
+- intent: inform_ninth_answer
+  examples: |
+     - I tried sushi recently, and I really didn't like it.
+     - I've been going hiking on weekends, it really helped me sleep better.
+     - I have been on a new diet for some time, it's not as effective as I thought.
+     - I've tried meditation in the evenings, and it's surprisingly effective for helping me relax.
+     - I signed up for a dance class, and it really helped with my confidence.
+     - I started doing this new skincare routine, I really feel a lot cleaner thanks to it.
+     - I tried to get into writing, but I'm very confident with it yet.
+     - I recently got into gaming, and I get the hype now!
+
+- intent: inform_tenth_answer
+  examples: |
+     - I try to take a step back and get some perspective.
+     - I just relax, if there's nothing I can do there's no reason to get stressed.
+     - I try to find a solution right away, look at it from every angle.
+     - I freak out, I'm not great with situations out of my control.
+     - I try to compartmentalise, look for one small thing that I could do.
+     - I just lie down, and give up.
+
+- intent: inform_eleventh_answer
+  examples: |
+     - I don't really have any opinions on AI
+     - I'm really exicted, AI is gonna help us make a lot of cool things.
+     - I'm a little worried about AI. It's not really being used the way I thought it would be.
+     - I'm really nervous about it. I really don't want to have a bunch of AI generated media.
+     - I think AI could be very useful. I look forward to what people could do with it.
+     - I love the new AI projects. I use them all the time!
+     - I'm not interested in AI, so I don't really keep up to date with it.
+
+- intent: inform_twelfth_answer
+  examples: |
+     - I don't think life has any meaning.
+     - I think the meaning of life is what you make of it.
+     - I think life is all about doing as much good as you can and leaving this world a better place.
+     - I would say, to be happy.
+     - I think it's about devoting yourself to a higher power.
+     - It's all about family. 
+     - What's up with this question? I came here for music.
+     - I try not to think about it.
+
+- intent: inform_thirteenth_answer
+  examples: |
+     - Yes, I'm not really sure how to react to feedback.
+     - No, I love getting honest feedback on things.
+     - Yes
+     - No
+     - Depends on the situation.
+
+- intent: inform_fourteenth_answer
+  examples: |
+     - I love it! I really enjoy all the different sites.
+     - I really like it. It's very interesting to read through all the discourse.
+     - It's a massive distraction.
+     - I'm not a fan, social media is too addictive.
+     - I like it, it lets me keep in touch with friends from far away.
+     - I don't go on social media much, it just makes me feel unhappy.
+     - I just use them for messaging.
+
+- intent: inform_fifteenth_answer
+  examples: |
+     - Just hang in there, it gets better.
+     - Enjoy the childhood while you have it.
+     - You should try some more sports, it could be fun.
+     - Try a little harder in school, it will pay off.
 
 - intent: goodbye
   examples: |
