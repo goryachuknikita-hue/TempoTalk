@@ -54,4 +54,18 @@ rules:
       - intent: inform_third_answer
       - intent: inform_fourth_answer
       - intent: inform_fifth_answer
+      - intent: inform_sixth_answer
+      - intent: inform_seventh_answer
+      - intent: inform_eighth_answer
+      - intent: inform_ninth_answer
+      - intent: inform_tenth_answer
+      - intent: inform_eleventh_answer
+      - intent: inform_thirteenth_answer
+      - intent: inform_fourteenth_answer
+      - intent: inform_fifteenth_answer
+      - intent: inform_sixteenth_answer
+      - intent: inform_seventeenth_answer
+      - intent: inform_eighteenth_answer
+      - intent: inform_nineteenth_answer
+      - intent: inform_twentieth_answer
     - action: action_ask_random_questions
