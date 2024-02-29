@@ -1,19 +1,26 @@
 version: "3.1"
 
 intents:
-  - greet
-  - goodbye
-  - affirm
-  - deny
-  - mood_great
-  - mood_unhappy
-  - bot_challenge
   - open
   - inform_first_answer
-  - inform_second_answer
-  - inform_third_answer
-  - inform_fourth_answer
-  - inform_fifth_answer
+  #- inform_second_answer
+  #- inform_third_answer
+  #- inform_fourth_answer
+  #- inform_fifth_answer
+  #- inform_sixth_answer
+  #- inform_seventh_answer
+  #- inform_eighth_answer
+  #- inform_ninth_answer
+  #- inform_tenth_answer
+  #- inform_eleventh_answer
+  #- inform_thirteenth_answer
+  #- inform_fourteenth_answer
+  #- inform_fifteenth_answer
+  #- inform_sixteenth_answer
+  #- inform_seventeenth_answer
+  #- inform_eighteenth_answer
+  #- inform_nineteenth_answer
+  - answer_to_initial_question
 
 slots:
   asked_questions:
@@ -29,14 +36,8 @@ responses:
   utter_welcome:
   - text: "Hello! I have some questions for you."
 
-  utter_ask_first_question:
-  - text: "What's your favorite genre of music?"
-
-  utter_ask_second_question:
-  - text: "Who is your favorite artist?"
-
-  utter_ask_third_question:
-  - text: "What mood of music are you in the mood for right now?"
+  utter_initial_question:
+  - text: "Hello, is it me your looking for"
 
   utter_thank_you:
   - text: "Thank you for sharing! I'll recommend some music based on your answers."

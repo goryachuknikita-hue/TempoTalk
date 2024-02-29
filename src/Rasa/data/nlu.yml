@@ -1,23 +1,6 @@
 version: "3.1"
 
 nlu:
-- intent: greet
-  examples: |
-    - hey
-    - hello
-    - hi
-    - hello there
-    - good morning
-    - good evening
-    - moin
-    - hey there
-    - let's go
-    - hey dude
-    - goodmorning
-    - goodevening
-    - good afternoon
-    - /greet
-
 - intent: open
   examples: |
     - hey
@@ -35,6 +18,12 @@ nlu:
     - good afternoon
     - /greet
 
+- intent: answer_to_initial_question
+  examples: |
+    - yes its is.
+    - no its not.
+
+
 - intent: inform_first_answer
   examples: |
     - My day was good.
@@ -44,9 +33,8 @@ nlu:
     - I didn't have a great day.
     - I had a bad day.
     - Not too bad.
-
-- intent: inform_second_answer
-  examples: |
+    - Overall, it was a mixed bag. Had some ups and downs, but nothing I couldn't handle.
+    - Honestly, it wasn't the best. Had a few setbacks, but I'm hopeful for a better tomorrow.
     - I snooze the alarm and go back to sleep.
     - I get up and do some morning stretches.
     - I immediately go to take a shower.
@@ -55,18 +43,12 @@ nlu:
     - I go to brush my teeth.
     - Generally, I get up and get dressed for the day.
     - I always make my bed first, then I get started on my morning routine.
-
-- intent: inform_third_answer
-  examples: |
     - I like to listen to music while exercising.
     - I listen to music when I do chores.
     - I like listening to music when I cook my meals.
     - Definitely while I'm just sitting down and relaxing.
     - I try listening to music to relax.
     - I listen to music to help me focus on work.
-  
-- intent: inform_fourth_answer
-  examples: |
     - I drove to the coast and did some cliff diving, it was amazing.
     - I got a new pet on a whim.
     - I finally decided to get a tattoo.
@@ -74,229 +56,15 @@ nlu:
     - I took a weekend holiday on a discount.
     - I tried a new type of food, and I hated it.
     - I went to see a horror movie, and I was so scared I couldn't sleep at all.
-
-- intent: inform_fifth_answer      
-  examples: |
-     - Work's been good, I did some great stuff recently.
-     - Not bad, I had a lot of work to get through so I'm glad I was able to get it all done.
-     - Work was rough, I'm really tired right now.
-     - Great! I had a meeting with my boss recently, and they're giving me a raise!
-     - I just quit my job.
-     - It was alright, we had a lot of work to get through, but at least I don't have to do it anymore.
-     - Awful, I had so much stuff to get through and I'm exhausted.
-
-- intent: inform_sixth_answer
-  examples: |
-     - I tap my feet all the time without realising it.
-     - I don't really have any habits.
-     - I doodle and draw on every piece of paper I get.
-     - Every time I get a coin, I flip it at least once.
-     - I braid my hair whenever I get bored.
-     - Whenever I bake something, I do a sign of the cross before I put it in the oven.
-
-- intent: inform_seventh_answer
-  examples: |
-     - Just keep swimming.
-     - Every day is a day you can me better.
-     - Just keep going, the weekend will be here soon.
-     - If you make it through this, you can go back to bed.
-     - Never stop improving yourself.
-     - Get that paper.
-     - All you need is love.
-     - Rage against the machine.
-
-- intent: inform_eighth_answer
-  examples: |
-     - I can't afford rent.
-     - I should try to eat healthier.
-     - I wonder how my parents are doing.
-     - Is it warm enough for me to start wearing lighter clothes?
-     - Where do I go for my holidays?
-     - I should probably book a check-up with the doctor.
-     - Can I afford a new phone?
-
-- intent: inform_ninth_answer
-  examples: |
-     - I tried sushi recently, and I really didn't like it.
-     - I've been going hiking on weekends, it really helped me sleep better.
-     - I have been on a new diet for some time, it's not as effective as I thought.
-     - I've tried meditation in the evenings, and it's surprisingly effective for helping me relax.
-     - I signed up for a dance class, and it really helped with my confidence.
-     - I started doing this new skincare routine, I really feel a lot cleaner thanks to it.
-     - I tried to get into writing, but I'm very confident with it yet.
-     - I recently got into gaming, and I get the hype now!
-
-- intent: inform_tenth_answer
-  examples: |
-     - I try to take a step back and get some perspective.
-     - I just relax, if there's nothing I can do there's no reason to get stressed.
-     - I try to find a solution right away, look at it from every angle.
-     - I freak out, I'm not great with situations out of my control.
-     - I try to compartmentalise, look for one small thing that I could do.
-     - I just lie down, and give up.
-
-- intent: inform_eleventh_answer
-  examples: |
-     - I don't really have any opinions on AI
-     - I'm really exicted, AI is gonna help us make a lot of cool things.
-     - I'm a little worried about AI. It's not really being used the way I thought it would be.
-     - I'm really nervous about it. I really don't want to have a bunch of AI generated media.
-     - I think AI could be very useful. I look forward to what people could do with it.
-     - I love the new AI projects. I use them all the time!
-     - I'm not interested in AI, so I don't really keep up to date with it.
-
-- intent: inform_twelfth_answer
-  examples: |
-     - I don't think life has any meaning.
-     - I think the meaning of life is what you make of it.
-     - I think life is all about doing as much good as you can and leaving this world a better place.
-     - I would say, to be happy.
-     - I think it's about devoting yourself to a higher power.
-     - It's all about family. 
-     - What's up with this question? I came here for music.
-     - I try not to think about it.
-
-- intent: inform_thirteenth_answer
-  examples: |
-     - Yes, I'm not really sure how to react to feedback.
-     - No, I love getting honest feedback on things.
-     - Yes
-     - No
-     - Depends on the situation.
-
-- intent: inform_fourteenth_answer
-  examples: |
-     - I love it! I really enjoy all the different sites.
-     - I really like it. It's very interesting to read through all the discourse.
-     - It's a massive distraction.
-     - I'm not a fan, social media is too addictive.
-     - I like it, it lets me keep in touch with friends from far away.
-     - I don't go on social media much, it just makes me feel unhappy.
-     - I just use them for messaging.
-
-- intent: inform_fifteenth_answer
-  examples: |
-     - Just hang in there, it gets better.
-     - Enjoy the childhood while you have it.
-     - You should try some more sports, it could be fun.
-     - Try a little harder in school, it will pay off.
-
-- intent: inform_sixteenth_answer
-  examples: |
-     - I prefer the older movies.
-     - I love what's happening with modern cinema, the new movies are amazing
-     - I don't watch a lot of movies.
-     - I'm not a fan, all the new movies aren't tha great.
-     - I really don't like what modern films are doing.
-     - There are a few good movies, but it's mostly garbage.
-
-- intent: inform_seventeenth_answer
-  examples: |
-     - I slept really well last night, I felt very refreshed next morning.
-     - I didn't sleep well, I'm exhausted right now.
-     - I got some good sleep in, I was really tired the day before.
-     - I couldn't sleep at all last night.
-
-- intent: inform_eighteenth_answer
-  examples: |
-     - I saw [movie] recently, I can't stop thinking about how great it was.
-     - I saw [movie], it was easily the worst film I saw.
-     - I read [book], and it was the best book I've ever read.
-     - I read[book] and I really wish I hadn't.
-
-- intent: inform_nineteenth_answer
-  examples: |
-     - Pinaple on pizza is not that bad.
-     - I don't think [movie] is very good.
-     - Dogs really aren't that great.
-     - Getting married solves most of your problems.
-     - Having money really can make you happy.
-     - Not everyone should be a parent.
-
-- intent: inform_twentieth_answer
-  examples: |
-     - I'd say I'm pretty happy for the past week.
-     - I guess my past week wasn't great, I'm kinda sad.
-     - My past week was so very frustrating, I couldn't get anything to work right
-     - It's been a great week, I felt very relaxed throughout.
-     - I'm just glad it's over, I could barely make it through the week.
-
-- intent: goodbye
-  examples: |
-    - cu
-    - good by
-    - cee you later
-    - good night
-    - bye
-    - goodbye
-    - have a nice day
-    - see you around
-    - bye bye
-    - see you later
-
-- intent: affirm
-  examples: |
-    - yes
-    - y
-    - indeed
-    - of course
-    - that sounds good
-    - correct
-
-- intent: deny
-  examples: |
-    - no
-    - n
-    - never
-    - I don't think so
-    - don't like that
-    - no way
-    - not really
-
-- intent: mood_great
-  examples: |
-    - perfect
-    - great
-    - amazing
-    - feeling like a king
-    - wonderful
-    - I am feeling very good
-    - I am great
-    - I am amazing
-    - I am going to save the world
-    - super stoked
-    - extremely good
-    - so so perfect
-    - so good
-    - so perfect
-
-- intent: mood_unhappy
-  examples: |
-    - my day was horrible
-    - I am sad
-    - I don't feel very well
-    - I am disappointed
-    - super sad
-    - I'm so sad
-    - sad
-    - very sad
-    - unhappy
-    - not good
-    - not very good
-    - extremly sad
-    - so saad
-    - so sad
-
-- intent: bot_challenge
-  examples: |
-    - are you a bot?
-    - are you a human?
-    - am I talking to a bot?
-    - am I talking to a human?
-
-#- intent: ask_random_questions
- # examples: |
-  #  - Can you ask me random questions?
-   # - I want to answer some random questions
-    #- Ask me something random
-    #- Let's do random questions
+    - Work's been good, I did some great stuff recently.
+    - Not bad, I had a lot of work to get through so I'm glad I was able to get it all done.
+    - Work was rough, I'm really tired right now.
+    - Great! I had a meeting with my boss recently, and they're giving me a raise!
+    - I just quit my job.
+    - It was alright, we had a lot of work to get through, but at least I don't have to do it anymore.
+    - Awful, I had so much stuff to get through and I'm exhausted.
+    - It's been great, I really enjoy my current project.
+    - Quite stressful, too many deadlines.
+    - It's been okay, nothing new really.
+    - I recently got promoted, so it's been a bit of a shock.
+    - I've been dealing with some challenging client feedback
