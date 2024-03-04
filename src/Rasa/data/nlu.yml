@@ -20,51 +20,242 @@ nlu:
 
 - intent: answer_to_initial_question
   examples: |
-    - yes its is.
-    - no its not.
+    - My [day](time) was [good](emotion).
+    - I had a nice day today.
+    - My day was [fine](emotion).
+    - My day was [alright](emotion).
+    - I didn't have a [great](emotion) [day](time).
+    - I had a [bad](emotion) day.
+    - [Not too bad](emotion).
+    - Overall, it was a [mixed](intensity) bag. Had some ups and downs, but nothing I couldn't handle.
+    - "It was [great](emotion)! Finished all my [tasks](activity) and had a nice [lunch](activity)."
+    - "[Not so](intensity) good, had a [stressful](emotion) [meeting](activity) and missed my [deadline](event)."
+    - "[Super](intensity) [busy](emotion), back-to-back [meetings](activity) [all day](time)."
+    - "Pretty [chill](emotion), just [read](activity) a book and took a long [walk](activity)."
+    - "[Good](emotion)."
+    - "[Meh](emotion)."
+    - "[Tiring](emotion)."
+    - "Started off with a [morning](time) [run](activity), had a productive [work session](event), but then the day went downhill with a [disappointing](emotion) [team meeting](event)."
+    - "Had a tough morning with personal issues, but [work](activity) went [surprisingly](intensity) well, so it balanced out."
+    - "It was a rollercoaster of a day, ups and downs from [start to finish](time)."
 
 
 - intent: inform_first_answer
   examples: |
-    - My day was good.
-    - I had a nice day today.
-    - My day was fine.
-    - My day was alright.
-    - I didn't have a great day.
-    - I had a bad day.
-    - Not too bad.
-    - Overall, it was a mixed bag. Had some ups and downs, but nothing I couldn't handle.
-    - Honestly, it wasn't the best. Had a few setbacks, but I'm hopeful for a better tomorrow.
-    - I snooze the alarm and go back to sleep.
-    - I get up and do some morning stretches.
-    - I immediately go to take a shower.
-    - I grab my phone and check my email.
+
+    - I [snooze](activity) the alarm and go back to [sleep](event).
+    - I [get up](activity) and do some [morning](time) [stretches](activity).
+    - I [immediately](intensity) go to take a [shower](activity).
+    - I grab my phone and [check my email](activity).
     - Usually, I go to the bathroom and start my routine.
-    - I go to brush my teeth.
-    - Generally, I get up and get dressed for the day.
-    - I always make my bed first, then I get started on my morning routine.
-    - I like to listen to music while exercising.
-    - I listen to music when I do chores.
-    - I like listening to music when I cook my meals.
-    - Definitely while I'm just sitting down and relaxing.
-    - I try listening to music to relax.
-    - I listen to music to help me focus on work.
-    - I drove to the coast and did some cliff diving, it was amazing.
-    - I got a new pet on a whim.
+    - I go to [brush my teeth](activity).
+    - Generally, I get up and [get dressed](activity) for the [day](time).
+    - I always [make my bed](activity) first, then I get started on my [morning](time) [routine](event).
+    - Depends on the day. On [weekends](time), I [wake up](time) and [lay in bed](activity) on my phone for about [an hour](activity) and then do my bed.
+    - I usually start [my day](time) with a cup of coffee.
+    - The first thing I do is go for a [run](activity).
+    - I make breakfast for my family and myself.
+    - I wake up [early](time) and [walk](activity) my dog first thing.
+    - Reading the news is how I usually start my morning.
+
+    - I [like](emotion) to [listen to music](activity) while [exercising](activity).
+    - I [listen to music](activity) when I do chores.
+    - I like listening to music when I [cook](activity) my meals.
+    - Definitely while I'm just [sitting down](activity) and relaxing.
+    - I try listening to music to [relax](emotion).
+    - I listen to music to help me focus on [work](activity).
+    - I [take public transport](activity) a lot while listening to music, [looking](activity) out the windows.
+    - Sometimes I like to [read a book](activity) with music in the background.
+    - I [love](emotion) going for a [jog](activity) while blasting my favorite tunes.
+    - Just [sitting back](activity) and [really](intensity) [absorbing](activity) the music, lyrics and vibe it gives me.
+    - I [do my homework](activity) with music on, it keeps me [motivated](emotion).
+    - Dancing is the best thing you can do when listening to music, [by yourself](event) or at a [party](event).
+    - Listening to music while [driving](activity) is a necessity.
+
+    - I [drove](activity) to the coast and did some [cliff diving](activity), it was [amazing](emotion).
+    - I just [booked](activity) a [last-minute](time) [trip to Hawaii](event)!
+    - Decided [to get](activity) a new pet on a whim.
     - I finally decided to get a tattoo.
+    - Out of nowhere, I [signed up](activity) for a [marathon](event) [next month](time). It will be [hard](emotion) but I'm up for a challenge.
+    - Impulsively [cut my hair](activity) short [last weekend](time) and it was a [bad](emotion) decision.
     - I gave my number to a stranger in a pub.
-    - I took a weekend holiday on a discount.
-    - I tried a new type of food, and I hated it.
-    - I went to see a horror movie, and I was so scared I couldn't sleep at all.
-    - Work's been good, I did some great stuff recently.
-    - Not bad, I had a lot of work to get through so I'm glad I was able to get it all done.
-    - Work was rough, I'm really tired right now.
-    - Great! I had a meeting with my boss recently, and they're giving me a raise!
-    - I just quit my job.
-    - It was alright, we had a lot of work to get through, but at least I don't have to do it anymore.
-    - Awful, I had so much stuff to get through and I'm exhausted.
-    - It's been great, I really enjoy my current project.
-    - Quite stressful, too many deadlines.
-    - It's been okay, nothing new really.
-    - I recently got promoted, so it's been a bit of a shock.
-    - I've been dealing with some challenging client feedback
+    - I took a [weekend holiday](event) on a discount.
+    - I [tried](activity) a new type of food, and I [hated](emotion) it.
+    - I [went to see](activity) a horror movie, and I was so [scared](emotion) I couldn't sleep at all.
+    - Bought [concert](event) tickets for [tonight's](time) show [this morning](time), [suprised](emotion) I did this. I'm usually not that spontaneous.
+
+    - Work's been [good](emotion), I did some [great](emotion) stuff [recently](time).
+    - Really good, our team just finished a big project successfully.
+    - Not [bad](emotion) I had a lot of [work](activity) to get through so I'm [glad](emotion) I was able to get it all done.
+    - Work was rough, I'm [really](intensity) [tired](emotion) right now.
+    - Its been [frustrating](emotion), it feels like nothing is going right.
+    - Recently, its been [scary](emotion), there's [a lot](intensity) of uncertainty about our project's future.
+    - I've been [anxious](emotion), there's talk of [layoffs](event) and it's [hard](emotion) to focus.
+    - I'm really [enjoying](emotion) it, I feel a [strong](intensity) connection with my work and team.
+    - Great! I had a [meeting](activity) with my boss recently, and they're giving me [a raise](activity)!
+    - Unexpectedly good, we managed to [solve](activity) a problem we've had for [months](time).
+    - I just [quit](activity) my job.
+    - Honestly [awful](emotion), I had so much stuff to get through and I'm [exhausted](emotion).
+
+    - I [tap](activity) my feet [all the time](time) without realising it.
+    - I don't [really](intensity) have any habits.
+    - I [doodle](activity) and [draw](activity) on every piece of paper I get.
+    - Every time I get a coin, I [flip](activity) it [at least once](intensity).
+    - I braid my hair whenever I get [bored](emotion).
+    - Whenever I [bake](activity) something, I do a sign of the cross [before](time) [I put](activity) it in the oven.
+    - I [dance](activity) whenever I finish a task, it's my little victory [celebration](event)!
+    - Whenever I'm [feeling down](emotion), I [write](activity) letters to my future self.
+    - Every [night](time), I [text](activity) a goodnight message to my [loved](emotion) ones, [no matter](intensity) how busy I am.
+    - I do [push-ups](activity) [every time](time) I'm [annoyed](emotion) by something. It turns my [anger](emotion) into something positive.
+    - I [always](intensity) carry a lucky charm in my pocket during important [events](event).
+    - Whenever something [surprises](emotion) me, I [record](activity) a voice memo about it
+
+    - Every day is [a day](time) you can make better.
+    - Just keep going, the [weekend](time) will be here soon.
+    - If you make it through this, you can go back  nto bed.
+    - Never stop improving yourself.
+    - Get that paper.
+    - Rage against the machine.
+    - Live, [laugh](emotion), [love](emotion), and be [happy](emotion).
+    - Being [Sorrow](emotion) is a part of my [journey](event).
+    - Spread [love](emotion) everywhere you go.
+    - Every shadow [whispers](activity) uncertainties.
+    - Embracing the [surprises](emotion) that come my way.
+
+    - I can't afford rent.
+    - I should try to [eat](activity) healthier.
+    - I wonder how my parents are doing.
+    - Is it warm enough for me to start wearing lighter clothes?
+    - Where do I go for my [holidays](event)?
+    - I've been in a [great](emotion) mood because of the [recent](time) promotion I received at work.
+    - Lately, I've been missing my family back home, which makes me feel [quite](intensity) [sad](emotion).
+    - I've been reminiscing about the [heartfelt](emotion) moments with my family.
+    - I've been [angry](emotion) about some [unfair](intensity) treatment I received in a store recently.
+    - I've been [anxious](emotion) thinking about the upcoming [exams](event) I'm not fully prepared for.
+    - Lately, I've been [shocked](emotion) by the unexpected news from a friend.
+
+    - I tried sushi recently, and I [really](intensity) [didn't like](emotion) it.
+    - I've been going [hiking](activity) on weekends, it really helped me sleep better.
+    - I have been on a new diet [for some time](time), it's not as effective as I thought.
+    - I [signed up](activity) for a dance class, and it [really](intensity) helped with my [confidence](emotion).
+    - I started doing this new skincare routine, I really feel a lot cleaner thanks to it.
+    - I recently tried [skydiving](activity) for the [first time](time), and it was [exhilarating](emotion)!
+    - Last week, I attempted to [bake](activity) sourdough bread from scratch. It didn't turn out well, [kinda](intensity) [sad](emotion) about it.
+    - I joined a [pottery class](event) with my partner, and it was such a [lovely](emotion) experience.
+    - I tried [arguing](activity) with a parking meter officer, and it ended up making me really [angry](emotion).
+    - I [watched](activity) a horror movie alone in a dark room, and it [scared](emotion) me to my core. I've been [jumpy](emotion) ever since.
+    - I was [surprised](emotion) by how much I [enjoyed](emotion) the virtual reality game my friend introduced me to.
+
+    - I try to take a step back and get [some](intensity) perspective.
+    - I just [relax](emotion), if there's nothing I can do there's no reason to get [stressed](emotion).
+    - I try to [find a solution](activity) right away, look at it from every angle.
+    - I [freak out](emotion), I'm not great with situations out of my control.
+    - I try to compartmentalise, look for one small thing that I could do.
+    - I just [lie down](activity), and give up.
+    - I just go with the flow and find the silver lining in every situation!
+    - I try to spread positivity and [love](emotion), even when things don't go my way.
+    - It makes me [angry](emotion) when things are out of my control, I hate feeling [powerless](emotion).
+    - It's always a bit [shocking](emotion) when things don't go as planned, but I bounce back [fast](intensity).
+
+    - I [don't really](intensity) have any opinions on AI
+    - I'm really [exicted](emotion), AI is gonna help us make a lot of cool things.
+    - I'm [a little](intensity) [worried](emotion) about AI. It's not really being used the way I thought it would be.
+    - I'm really [nervous](emotion) about it. I really don't want to have a bunch of AI generated media.
+    - I think AI could be [very](intensity) useful. I look forward to what people could do with it.
+    - I [love](emotion) the new AI projects. I use them [all the time](time)!
+    - I'm [not interested](emotion) in AI, so I don't really keep up to date with it.
+    - It's quite [saddening](emotion) to see machines potentially [taking over](activity) jobs. It [worries](emotion) me for [the future](time).
+    - It makes me [angry](emotion) how much data AI systems [collect](activity). Privacy seems to be a thing of [the past](time).
+    - I was [surprised](emotion) to [learn](activity) how AI is already a part of our daily lives. It's happening so fast!
+
+    - I don't think life has any meaning.
+    - I think the meaning of life is what you make of it.
+    - I think life is all about doing [as much](intensity) [good](emotion) as you can and [leaving](activity) this world a better place.
+    - I would say, to be [happy](emotion).
+    - I think it's about [devoting](activity) yourself to a higher power.
+    - It's all about family.
+    - What's up with this question? I came here for music.
+    - I try not to think about it.
+    - Sometimes, I feel like life is just a series of [disappointments](emotion).
+    - The essence of life is [love](emotion) - to give it freely and receive it [gratefully](emotion).
+    - Life seems like an [endless](time) [battle](activity) against problems and [annoyances](emotion).
+    - Life always [surprises](emotion) me with its [twists and turns](event). It's [unpredictable](emotion)!
+
+    - Yes, I'm [not really sure](emotion) how to [react to feedback](activity).
+    - No, I [love](emotion) getting [honest](intensity) feedback on things.
+    - Not at all, I [love](emotion) [getting feedback](activity). It helps me grow!
+    - Sometimes it makes me feel [a bit](intensity) [sad](emotion) depending on the feedback.
+    - I [appreciate it](emotion) when it's given [with care](intensity).
+    - Depends on the [situation](event).
+    - Some feedback can be [frustrating](emotion).
+    - Honestly, it [scares me](emotion). I'm [always](intensity) [worried](emotion) I'm not doing well enough.
+    - Usually the feedback I recieve, I am always [surprised](emotion) by it as I [usually](time) never see it coming.
+
+    - I [love](emotion) it! I [really](intensity) [enjoy](emotion) [visiting](activity) all the different sites.
+    - It's a [massive](intensity) [distraction](event).
+    - I'm not a fan, social media is too [addictive](event).
+    - I [like](emotion) it, it lets me [keep in touch](activity) with friends from far away.
+    - I don't [go on](activity) social media much, it [just](intensity) makes me feel [unhappy](emotion).
+    - I just use them for [messaging](activity).
+    - Sometimes, it just [reminds me of the good old days](event). Makes me [a bit](intensity) [sad](emotion), honestly.
+    - I have a [deep affection](emotion) for social media because it's how [I met](activity) some of my closest friends
+    - It [infuriates](emotion) me how it can [spread misinformation](activity) and negativity. I'm not a fan [at all](intensity).
+    - It's [fascinating](emotion) how it can be a source of [learning](activity) and [discovery](activity), [beyond](intensity) just [socializing](event).
+
+    - Just hang in there, it gets better.
+    - Make sure to [enjoy](emotion) the [childhood](event) while you have it.
+    - You should [try some](activity) [more](intensity) sports, it could be [fun](emotion).
+    - Try [a little harder](intensity) in school, it will [pay off](event).
+    - Keep [laughing](activity) and [spreading](activity) [joy](emotion), it makes life so much brighter.
+    - Don't be [too hard](intensity) on yourself for the [mistakes](event).
+    - Always [make time](activity) for your loved ones.
+    - Don't waste your energy on [anger](emotion), [focus](activity) on what truly matters.
+    - It's okay to be [scared](emotion), but don't let it stop you from [achieving what you want](event).
+    - Be [more](intensity) [open to change](emotion), it [often](time) brings wonderful surprises.
+
+    - I prefer the [older movies](time).
+    - I [love](emotion) [what's happening](event) with modern cinema, the [new movies](time) are [amazing](emotion).
+    - I don't [watch](activity) [a lot](intensity) of movies. I [don't have much time](time) to, which is [kind of](intensity) [sad](emotion).
+    - I'm [not a fan](emotion), [all](intensity) the new movies aren't that great.
+    - I [really](intensity) [don't like](emotion) what [modern films](event) are doing.
+    - There are [a few](intensity) good movies, but it's [mostly garbage](emotion).
+    - The special effects in [today's](time) films are [incredible](emotion)!
+    - I'm [fed up](emotion) with the endless superhero movies, it's like there's no creativity left.
+    - I'm [worried](emotion) that the [focus on blockbuster hits](event) is overshadowing indie films.
+    - I'm [always](intensity) [astonished](emotion) by the talent of new actors in the industry
+
+    - I [slept](activity) really [well](emotion) [last night](time), I felt very [refreshed](emotion) [next morning](time).
+    - I [didn't sleep](emotion) well, I'm [exhausted](emotion) [right now](time).
+    - I got some good [sleep](activity) in, I was [really](intensity) [tired](emotion) the [day before](time).
+    - I couldn't sleep [at all](intensity) last night.
+    - Slept [peacefully](emotion) [cuddled up](activity) [with my partner](event), it was [lovely](emotion).
+    - I had some [terrifying](emotion) [nightmares](event) that kept me up [all night](time).
+    - Surprisingly well, I didn't expect to sleep [so well](intensity) after that [night out](event) lol.
+
+    - I [saw](activity) [Interstellar](fiction) [recently](time), I can't stop thinking about how [great](emotion) it was.
+    - I saw [Sharknado](fiction), it was [easily](intensity) the [worst](emotion) film I saw.
+    - I [read](activity) [Noughts & Crosses](fiction), and it was the [best](emotion) book I've ever read.
+    - I read [Fifty Shaded Of Grey](fiction) and I [really](intensity) [wish](emotion) I hadn't.
+    - Absolutely, [watching](activity) [The Pursuit of Happyness](fiction) filled me with [joy](emotion). It's [so](intensity) [inspiring](emotion) to see someone [overcome](event) [such](intensity) incredible odds.
+    - The [ending](time) of [The Fault in Our Stars](fiction) was so [sad](emotion). I [cried](emotion) like a baby because of it.
+    - The Notebook is a classic. The [love](emotion) story is so [powerful](emotion), it makes you believe in true love.
+    - The documentary [The Cove](fiction) about dolphin [hunting](activity) made me [angry](emotion). It made me feel [motivated](emotion) to go look into animal rights.
+    - 'Jaws' made me [fear](emotion) the ocean for [a while](time).
+    - 'Gone Girl' took me by [surprise](emotion). The [twists and turns](event) of the plot were unexpected and [thrilling](emotion).
+
+    - Pinaple on pizza is [not that bad](emotion).
+    - I don't think [The Godfather](fiction) is [very good](emotion).
+    - Dogs [really](intensity) [aren't that great](emotion).
+    - Getting [married](event) solves [most](intensity) of your problems.
+    - Having money really can make you [happy](emotion).
+    - Not everyone should be a parent.
+    - I [adore](emotion) [winter](time) over [summer](time), there's something [so](intensity) [cozy](emotion) and [loving](emotion) about the cold.
+    - It [infuriates](emotion) me when people say [you need](intensity) [to go to](activity) college to be successful.
+
+    - I'd say I'm [pretty](intensity) [happy](emotion) for the [past week](time).
+    - I guess my past week [wasn't great](emotion), [didn't do as well](intensity) in my [exam](event) as I thought I would.
+    - My past week was [so very](intensity) [frustrating](emotion), I couldn't get anything [to work](activity) right in my code.
+    - I'm just [glad](emotion) it's over, I could [barely](intensity) make it [through the week](time).
+    - I've been feeling [so](intensity) [in love](emotion) [this week](time), my partner and I [celebrated](activity) our [anniversary](event)!
+    - I [watched](activity) the [news](event) [not too long ago](time) and it has been [making me feel](activity) really [uneasy](emotion) about the world we live in.
+    - It was my [birthday](event) [3 days ago](time) and my friends [threw](activity) a [party](event) for me which was [unexpected](emotion).

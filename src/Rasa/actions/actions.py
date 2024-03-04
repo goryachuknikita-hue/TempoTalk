@@ -16,11 +16,25 @@ class ActionAskRandomQuestion(Action):
 
     def run(self, dispatcher, tracker, domain):
         questions = {
-            "How was your day today?": "inform_first_answer",
-            "What is the first thing you do in the morning?": "inform_second_answer",
-            "What do you usually like to do while listening to music?":"inform_third_answer",
-            "What’s the most spontaneous thing you’ve done lately?":"inform_fourth_answer",
-            "How has work been recently?": "inform_fifth_answer"
+            "What is the first thing you do in the morning?": "inform_first_answer",
+            "What do you usually like to do while listening to music?":"inform_first_answer",
+            "What’s the most spontaneous thing you’ve done lately?":"inform_first_answer",
+            "How has work been recently?": "inform_first_answer",
+            "What habit do you have that you think not many other people have?": "inform_first_answer",
+            "If there was a slogan for your life, what would it be?": "inform_first_answer",
+            "What’s something that’s been on your mind lately?": "inform_first_answer",
+            "What is something new you tried recently and how did you feel about it?": "inform_first_answer",
+            "How do you deal with situations that are out of your control?": "inform_first_answer",
+            "What are your opinions on the rise of AI?": "inform_first_answer",
+            "What do you think is the meaning of life?": "inform_first_answer",
+            "Is it hard for you to accept feedback?": "inform_first_answer",
+            "What are your thoughts on social media?": "inform_first_answer",
+            "What is one thing you would tell your younger self?": "inform_first_answer",
+            "How do you feel about modern cinema?": "inform_first_answer",
+            "How did you sleep last night?": "inform_first_answer",
+            "Has a book/movie left a lasting impression on you? What was the impression?": "inform_first_answer",
+            "What is an unpopular opinion you hold onto?": "inform_first_answer",
+            "How would you describe your mood for the past week?": "inform_first_answer"
         }
 
         asked_questions = tracker.get_slot('asked_questions') or []

@@ -2,16 +2,6 @@ version: "3.1"
 
 rules:
 
-# - rule: Start session
-#  steps:
-#  - intent: start
-#  - action: action_custom_session_start
-
-#- rule: Trigger random questions
-#  steps:
-#  - intent: ask_random_questions
-#  - action: action_ask_random_questions
-
   - rule: Say goodbye anytime the user says goodbye
     steps:
       - intent: goodbye

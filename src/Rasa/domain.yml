@@ -22,6 +22,14 @@ intents:
   #- inform_nineteenth_answer
   - answer_to_initial_question
 
+entities:
+  - emotion   # emotional states or keywords e.g. happy, streesed, good, relaxed
+  - activity  # the user doing something e.g. meeting, lunch, run, reading
+  - event     # the user being apart of some event e.g. presentation, deadline, family dinner
+  - time      # indicate time e.g. today, this morning
+  - intensity # Words or phrases that modify the intensity of an emotion or an activity e.g. very, barely, somewhat
+  - fiction   # Books and Movies
+
 slots:
   asked_questions:
     type: list
@@ -30,14 +38,8 @@ slots:
       - type: custom # Indicates that you'll manage this slot with a custom action
 
 responses:
-  utter_greet:
-  - text: "Hey! How are you?"
-  
-  utter_welcome:
-  - text: "Hello! I have some questions for you."
-
   utter_initial_question:
-  - text: "Hello, is it me your looking for"
+  - text: "How was your day today?"
 
   utter_thank_you:
   - text: "Thank you for sharing! I'll recommend some music based on your answers."
@@ -63,4 +65,4 @@ actions:
 
 session_config:
   session_expiration_time: 60
-  carry_over_slots_to_new_session: true
+  carry_over_slots_to_new_session: false
