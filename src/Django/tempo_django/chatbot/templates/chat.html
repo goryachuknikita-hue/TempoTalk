@@ -9,20 +9,32 @@
     <h2>Chat with our Bot</h2>
     <div id="chatbox">
         <input type="text" id="userInput" placeholder="Say something...">
-        <button onclick="sendMessage()">Send</button>
+        <button id="sendButton" onclick="sendMessage()">Send</button>
     </div>
     <div id="response"></div>
 
     <script>
         function sendMessage() {
             var userInput = document.getElementById('userInput').value;
+            var sendButton = document.getElementById('sendButton');
+            var inputField = document.getElementById('userInput');
+
+            inputField.disabled = true;
+            sendButton.disabled = true;
             // This appends the user's message to the response div to display it on the page.
             // It will be displayed as User: <Text>
-            document.getElementById('response').innerHTML += "<br>User: " + userInput;
+            document.getElementById('response').innerHTML += "<br>User: " + userInput;;
 
             $.post('/chat/', { message: userInput }, function(data) {
                 console.log(data)
                 document.getElementById('response').innerHTML += "<br>Bot: " + data[0].text;
+                inputField.disabled = false;
+                sendButton.disabled = false;
+            });
+
+            $.get('/analyze_emotion/', { text: userInput}, function(emotionData) {
+                var emotion = emotionData.emotion;
+                console.log(emotion)
             });
         }
         // This function is to trigger the dialogue of the chatbot when the webpage is loaded
