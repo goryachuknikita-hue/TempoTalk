@@ -235,6 +235,7 @@ cython_debug/
 
 Django/venv/
 media/
+tempo_django/database_dumps/*
 
 ##### RASA .GITIGNORE #####
 *~
