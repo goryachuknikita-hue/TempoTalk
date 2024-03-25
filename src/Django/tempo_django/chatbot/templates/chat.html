@@ -24,19 +24,37 @@
             // This appends the user's message to the response div to display it on the page.
             // It will be displayed as User: <Text>
             document.getElementById('response').innerHTML += "<br>User: " + userInput;;
-
-            $.post('/chat/', { message: userInput }, function(data) {
-                console.log(data)
-                document.getElementById('response').innerHTML += "<br>Bot: " + data[0].text;
-                inputField.disabled = false;
-                sendButton.disabled = false;
-            });
+            
+            
+            //$.post('/chat/', { message: userInput }, function(data) {
+            //    console.log(data)
+            //    document.getElementById('response').innerHTML += "<br>Bot: " + data[0].text;
+            //    inputField.disabled = false;
+            //    sendButton.disabled = false;
+            //});
 
             $.get('/analyze_emotion/', { text: userInput}, function(emotionData) {
                 var emotion = emotionData.emotion;
-                console.log(emotion)
+                console.log(emotion);
+
+                $.post('/chat/', { message: userInput }, function(data) {
+                    console.log(data)
+                    document.getElementById('response').innerHTML += "<br>Bot: " + data[0].text;
+                    inputField.disabled = false;
+                    sendButton.disabled = false;
+                }).fail(function(xhr, textStatus, errorThrown) {
+                    document.getElementById('response').innerHTML += "<br>Bot: Failed to get a response";
+                    inputField.disabled = false;
+                    sendButton.disabled = false;
+                });
+            
+            }).fail(function(xhr, textStatus, errorThrown) {
+                // Handle the error if emotion analysis fails
+                document.getElementById('response').innerHTML += "<br>Bot: Emotion analysis failed, please try again.";
+                inputField.disabled = false;
+                sendButton.disabled = false;
             });
-        }
+        }    
         // This function is to trigger the dialogue of the chatbot when the webpage is loaded
         function triggerRule(intentName) {
             $.post('/trigger_rasa_rule/', { intent: intentName }, function(data) {

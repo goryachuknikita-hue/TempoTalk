@@ -5,15 +5,12 @@ from rest_framework.decorators import api_view
 from django.utils.crypto import get_random_string
 import time
 import uuid
-import random
 #from django.core.cache import cache
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
 API_TOKEN = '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'
 MAX_RETRIES = 3 
 RETRY_DELAY = 5 
-INITIAL_BACKOFF = 1  # Initial backoff interval in seconds
-BACKOFF_FACTOR = 2  # Factor by which to multiply the backoff interval each retry
 #tokenizer = AutoTokenizer.from_pretrained("mrm8488/t5-base-finetuned-emotion")
 #model = AutoModelForSeq2SeqLM.from_pretrained("mrm8488/t5-base-finetuned-emotion")
 
@@ -72,19 +69,14 @@ def get_tokenizer():
         cache.set('emotion_tokenizer', tokenizer, None)
     return tokenizer
 '''
-def exponential_backoff(retry_count):
-    # Calculate the backoff interval with a random jitter
-    return INITIAL_BACKOFF * (BACKOFF_FACTOR ** retry_count) * random.uniform(0.8, 1.2)
 
 def analyze_emotion(request):
     if request.method == 'GET':
         request_id = str(uuid.uuid4())
-        # Right after generating the request_id
-        print(f"Generated new request_id: {request_id}")
-
         if 'moods' not in request.session:
             request.session['moods'] = []
-            request.session['retries'] = 0
+        if 'test' not in request.session:
+            request.session['test'] = []
 
         text = request.GET.get('text', '')
         # request_id = str(time.time())
@@ -93,62 +85,59 @@ def analyze_emotion(request):
         }
 
         payload = {
-            'inputs': text
+            'inputs': text,
         }
         
         api_url = 'https://api-inference.huggingface.co/models/mrm8488/t5-base-finetuned-emotion'
 
-        retries = request.session.get('retries', 0)
-        while retries < MAX_RETRIES:
-            try:
-                response = requests.post(api_url, headers=headers, json=payload)
-                
+        try:
+            response = requests.post(api_url, headers=headers, json=payload)
+            
+            if response.status_code == 200:
+                emotion_response = response.json()[0]['generated_text']
+                print(emotion_response)
+                request.session['moods'].append({'id': request_id, 'mood': emotion_response})
+                request.session['moods'] = sorted(request.session['moods'], key=lambda x: x['id'])
+                request.session.modified = True
+                request.session.save()
+                print(request.session['moods'])
+                return JsonResponse({'moods': request.session['moods']})
+            elif response.status_code == 503:
+                print(f"Model loading")
+                # Parse the estimated time from the API response and wait
+                estimated_time = response.json().get('estimated_time', 30)  # Provide a default in case it's not available
+                time.sleep(estimated_time)
+                # After waiting, make a new request with wait_for_model set to True
+                params = {'wait_for_model': True}
+                response = requests.post(api_url, headers=headers, json=payload, params=params)
                 if response.status_code == 200:
                     emotion_response = response.json()[0]['generated_text']
                     print(emotion_response)
                     request.session['moods'].append({'id': request_id, 'mood': emotion_response})
+                    request.session['moods'] = sorted(request.session['moods'], key=lambda x: x['id'])
                     request.session.modified = True
-                    request.session['retries'] = 0
-                    request.session['moods'].sort(key=lambda x: x['id'])
+                    request.session.save()
                     print(request.session['moods'])
-                    return JsonResponse({'emotion': emotion_response, 'request_id': request_id})
-                elif response.status_code == 503:
-                    print(f"Model loading")
-                    backoff_time = exponential_backoff(retries)
-                    time.sleep(backoff_time)
-                    retries += 1
-                    #estimated_time = response.json().get("estimated_time", RETRY_DELAY)
-                    #print(f"Model loading, retrying after {estimated_time} seconds...")
-                    #return analyze_emotion_with_retry(request, request_id)
-                    #time.sleep(estimated_time)
-                    #retries += 1
+                    return JsonResponse({'moods': request.session['moods']})
                 else:
-                    # Log non-200 responses for further inspection
-                    print(f"Error from Hugging Face API: {response.status_code}")
-                    print(f"Response content: {response.content}")  # This will give you the error message from the API
-                    return JsonResponse({'error': 'Error from external API'}, status=response.status_code)
+                    return JsonResponse({'error': 'Error after waiting for model'}, status=response.status_code)
+            else:
+                # Log non-200 responses for further inspection
+                print(f"Error from Hugging Face API: {response.status_code}")
+                print(f"Response content: {response.content}")  # This will give you the error message from the API
+                return JsonResponse({'error': 'Error from external API'}, status=response.status_code)
 
-            except Exception as e:
-                # Log the exception details to help with debugging
-                print(f"Exception occurred: {str(e)}")
-                if retries >= MAX_RETRIES - 1:
-                    break
-                    #return JsonResponse({'error': 'Error processing the request'}, status=500)
-                backoff_time = exponential_backoff(retries)
-                time.sleep(backoff_time)
-                retries += 1  # Increment retry counter
+        except Exception as e:
+            # Log the exception details to help with debugging
+            print(f"Exception occurred: {str(e)}")
 
-        request.session['retries'] = 0  # Reset retries count after max retries are reached
-        request.session.modified = True
         #request.session['moods'].sort(key=lambda x: x[0])
         #request.session.modified = True
         #request.session['moods'] = [mood[1] for mood in request.session['moods']]
         #request.session.modified = True
-
         return JsonResponse({'moods': request.session['moods']})
     else:
         return JsonResponse({'error': 'Invalid request method'}, status=405)
-
 
 '''
 def analyze_emotion(request):
@@ -177,6 +166,7 @@ def reset_moods(request):
     # This view resets the mood states
     sender = 'user_' + get_random_string(8)
     request.session['moods'] = []
+    request.session['test'] = []
     request.session['username'] = sender
     return JsonResponse({'status': 'Moods reset'})
 
