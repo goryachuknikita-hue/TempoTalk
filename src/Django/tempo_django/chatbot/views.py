@@ -5,6 +5,7 @@ from rest_framework.decorators import api_view
 from django.utils.crypto import get_random_string
 import time
 import uuid
+from .utils import get_random_song
 #from django.core.cache import cache
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
@@ -162,6 +163,17 @@ def analyze_emotion(request):
             return label
 '''
             
+def get_database_songs(request):
+    if 'moods' in request.session and len(request.session['moods']) == 4:
+        moods_gathered = [mood['mood'] for mood in request.session['moods'][:4]]
+        song_selections = get_random_song(moods_gathered)
+        request.session['song_recommendations'] = song_selections
+        request.session.modified = True
+        return JsonResponse(song_selections)
+    #elif 'moods' in request.session and len(request.session['moods']) < 4:
+    else: 
+        return JsonResponse({'error': 'Not enough moods collected yet'}, status=400)
+
 def reset_moods(request):
     # This view resets the mood states
     sender = 'user_' + get_random_string(8)

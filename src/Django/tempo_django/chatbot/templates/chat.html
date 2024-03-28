@@ -14,6 +14,9 @@
     <div id="response"></div>
 
     <script>
+
+        var questions_asked = 0;
+
         function sendMessage() {
             var userInput = document.getElementById('userInput').value;
             var sendButton = document.getElementById('sendButton');
@@ -24,7 +27,6 @@
             // This appends the user's message to the response div to display it on the page.
             // It will be displayed as User: <Text>
             document.getElementById('response').innerHTML += "<br>User: " + userInput;;
-            
             
             //$.post('/chat/', { message: userInput }, function(data) {
             //    console.log(data)
@@ -38,10 +40,24 @@
                 console.log(emotion);
 
                 $.post('/chat/', { message: userInput }, function(data) {
-                    console.log(data)
+                    questions_asked++;
+                    console.log(questions_asked);
+
+                    if (questions_asked === 4) {
+                        $.get('/get_database_songs/', function(response) {
+                            console.log('Trigger view called successfully.');
+                            console.log('Song Recommendations:', response.song_recommendations);
+                        }).fail(function() {
+                            console.log('Error calling the trigger view.');
+                        });
+                        
+                        questions_asked = 0;
+                    }
+
                     document.getElementById('response').innerHTML += "<br>Bot: " + data[0].text;
                     inputField.disabled = false;
                     sendButton.disabled = false;
+
                 }).fail(function(xhr, textStatus, errorThrown) {
                     document.getElementById('response').innerHTML += "<br>Bot: Failed to get a response";
                     inputField.disabled = false;
