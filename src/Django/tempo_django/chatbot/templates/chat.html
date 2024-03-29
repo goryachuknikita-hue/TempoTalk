@@ -28,13 +28,6 @@
             // It will be displayed as User: <Text>
             document.getElementById('response').innerHTML += "<br>User: " + userInput;;
             
-            //$.post('/chat/', { message: userInput }, function(data) {
-            //    console.log(data)
-            //    document.getElementById('response').innerHTML += "<br>Bot: " + data[0].text;
-            //    inputField.disabled = false;
-            //    sendButton.disabled = false;
-            //});
-
             $.get('/analyze_emotion/', { text: userInput}, function(emotionData) {
                 var emotion = emotionData.emotion;
                 console.log(emotion);
@@ -45,8 +38,23 @@
 
                     if (questions_asked === 4) {
                         $.get('/get_database_songs/', function(Recommendations) {
-                            console.log('Trigger view called successfully.');
                             console.log('Song Recommendations:', Recommendations);
+                            
+                            $.ajax({
+                                url: '/get_spotify_link/',
+                                type: 'POST',
+                                contentType: 'application/json',
+                                data: JSON.stringify({ songs: Recommendations}),
+                                dataType: 'json',
+                                success: function(links) {
+                                    console.log('Trigger view called successfully.');
+                                    console.log('Song Links:', links);
+                                },
+                                error: function() {
+                                    console.log('Error calling the trigger view.');
+                                }
+                            });
+
                         }).fail(function() {
                             console.log('Error calling the trigger view.');
                         });

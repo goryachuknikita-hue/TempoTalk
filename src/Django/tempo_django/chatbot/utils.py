@@ -23,7 +23,6 @@ def get_random_song(moods):
     print(song_selections)
     return song_selections
 
-'''
 def get_spotify_token(client_id, client_secret):
     auth_url = 'https://accounts.spotify.com/api/token'
     response = requests.post(auth_url, {
@@ -56,18 +55,19 @@ def songSearch(token, songs_to_search):
 
     return song_urls
 
+''' 
+client_id = 'your_client_id'
+client_secret = 'your_client_secret'
+spotify_client = Spotify(client_id, client_secret)
+
 songs_to_search = [
-    ("bound 2", "Kanye west"),
+    ("bound 2", "Kanye West"),
     ("1train", "Asap Rocky"),
-    ("I gotta feeling", "the black eyed peas"),
+    ("I gotta feeling", "The Black Eyed Peas"),
     ("uptown funk", "Bruno Mars")
 ]
 
-   
-moods = ['Joy', 'Joy', 'Sadness', 'Anger']
-retrieved_songs = get_random_song(moods)
-token = get_spotify_token('d1bdc36adc1d46cfbe78e8dcaa78e656', 'ab6b386f905a4aa7a396f4cc690487bd')
-link = songSearch(token, retrieved_songs)
-print(token)
-print(link)
+song_links = spotify_client.song_search(songs_to_search)
+for song, link in song_links.items():
+    print(f"{song}: {link}")
 '''

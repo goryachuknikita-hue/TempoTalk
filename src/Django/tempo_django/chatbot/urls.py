@@ -9,5 +9,6 @@ urlpatterns = [
     path('trigger_rasa_rule/', views.trigger_rasa_rule, name='trigger_rasa_rule'),
     path('analyze_emotion/', views.analyze_emotion, name='analyze_emotion'),
     path('get_database_songs/', views.get_database_songs, name='get_database_songs'),
+    path('get_spotify_link/', views.get_spotify_link, name='get_spotify_link'),
     path('', views.chat_view, name='chat_view'),
 ]
