@@ -6,6 +6,8 @@ from django.utils.crypto import get_random_string
 import time
 import uuid
 from .utils import get_random_song
+from collections import Counter
+import random
 #from django.core.cache import cache
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
@@ -167,10 +169,21 @@ def get_database_songs(request):
     if 'moods' in request.session and len(request.session['moods']) == 4:
         moods_gathered = [mood['mood'] for mood in request.session['moods'][:4]]
         song_selections = get_random_song(moods_gathered)
+
+        # If the moods collected for some reason (very uncommon) are less than 4, add based on the most
+        # common mood that was gathered or a random from that list if no common. Then get the song for it.
+        while len(song_selections) < 4:
+            mood_counts = Counter(moods_gathered)
+            # Will return the most common mood or a random one if there is no most common mood
+            common_mood = mood_counts.most_common(1)[0][0]
+            more_songs_for_mood = get_random_song([common_mood])
+            song_selections.extend(more_songs_for_mood)
+            moods_gathered.append(common_mood)
+
         request.session['song_recommendations'] = song_selections
         request.session.modified = True
-        return JsonResponse(song_selections)
-    #elif 'moods' in request.session and len(request.session['moods']) < 4:
+        return JsonResponse(song_selections, safe=False)
+    
     else: 
         return JsonResponse({'error': 'Not enough moods collected yet'}, status=400)
 
@@ -185,15 +198,3 @@ def reset_moods(request):
 # renders an HTML template, chat.html.
 def chat_view(request):
     return render(request, 'chat.html')
-
-'''
-input_ids = tokenizer.encode(text + '</s>', return_tensors='pt')
-
-        output = model.generate(input_ids=input_ids,
-               max_length=2)
-  
-        dec = [tokenizer.decode(ids) for ids in output]
-        label = dec[0]
-        print(label)
-        return JsonResponse({'emotion': label})
-'''

@@ -44,9 +44,9 @@
                     console.log(questions_asked);
 
                     if (questions_asked === 4) {
-                        $.get('/get_database_songs/', function(response) {
+                        $.get('/get_database_songs/', function(Recommendations) {
                             console.log('Trigger view called successfully.');
-                            console.log('Song Recommendations:', response.song_recommendations);
+                            console.log('Song Recommendations:', Recommendations);
                         }).fail(function() {
                             console.log('Error calling the trigger view.');
                         });

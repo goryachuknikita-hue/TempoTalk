@@ -5,7 +5,7 @@ import random
 # https://stackoverflow.com/questions/2354284/django-queries-how-to-filter-objects-to-exclude-id-which-is-in-a-list
 def get_random_song(moods):
     selected_songs = []
-    song_selections = {}
+    song_selections = []
     for mood_name in moods:
         mood = Mood.objects.get(name__iexact=mood_name)
         # querying the database for all Songs that are associated with a mood, but not including songs that have already been selected
@@ -14,12 +14,13 @@ def get_random_song(moods):
         if available_songs.exists():
             song = random.choice(available_songs)
             selected_songs.append(song)
-            song_selections[mood_name] = f'{song.title} - {song.artist}'
+            song_selections.append(f'{song.title} - {song.artist}')
             print(f'For {mood_name} mood: "{song.title}" by {song.artist}')
         else:
             print(f'Available_songs list doesnt exist')
-            song_selections[mood_name] = 'No more unique songs available.'
+            song_selections.append('No more unique songs available.')
     
+    print(song_selections)
     return song_selections
 
 '''
