@@ -5,7 +5,7 @@ from rest_framework.decorators import api_view
 from django.utils.crypto import get_random_string
 import time
 import uuid
-from .utils import get_random_song, get_spotify_token, songSearch
+from .utils import get_random_song, Spotify
 from collections import Counter
 import json
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
@@ -179,8 +179,8 @@ def get_spotify_link(request):
         if not isinstance(songs, list):
             return HttpResponseBadRequest('The "songs" key should contain a list.')
         
-        spotify_client = get_spotify_token('d1bdc36adc1d46cfbe78e8dcaa78e656', 'ab6b386f905a4aa7a396f4cc690487bd')
-        song_links = songSearch(spotify_client, songs)
+        spotify_client = Spotify('d1bdc36adc1d46cfbe78e8dcaa78e656', 'ab6b386f905a4aa7a396f4cc690487bd')
+        song_links = spotify_client.song_search(songs)
         return JsonResponse(song_links, safe=False)
 
     except json.JSONDecodeError as e:
