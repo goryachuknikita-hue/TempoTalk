@@ -1,14 +1,13 @@
 from django.shortcuts import render
 import requests
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponseBadRequest
 from rest_framework.decorators import api_view
 from django.utils.crypto import get_random_string
 import time
 import uuid
-from .utils import get_random_song
+from .utils import get_random_song, Spotify
 from collections import Counter
-import random
-#from django.core.cache import cache
+import json
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
 API_TOKEN = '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'
@@ -29,7 +28,7 @@ def chatbot_response(request):
             'http://localhost:5005/webhooks/rest/webhook',   # Rasa server URL
             json={"sender": sender, "message": message}
         )
-        # The response from the Rasa server is directly returned to the client as a JsonResponse.
+
         return JsonResponse(response.json(), safe=False)
     return JsonResponse({"error": "No message provided"}, status=400)
 
@@ -51,38 +50,22 @@ def trigger_rasa_rule(request):
             json={"sender": sender, "message": message}
         )
 
-        # Return the response from the Rasa server
         return JsonResponse(response.json(), safe=False)
 
     # If no intent provided, return an error message
     return JsonResponse({"error": "No intent provided"}, status=400)
 
-'''
-def get_model():
-    model = cache.get('emotion_model')
-    if model is None:
-        model = AutoModelWithLMHead.from_pretrained("mrm8488/t5-base-finetuned-emotion")
-        cache.set('emotion_model', model, None)  # None timeout means cache forever
-    return model
-
-def get_tokenizer():
-    tokenizer = cache.get('emotion_tokenizer')
-    if tokenizer is None:
-        tokenizer = AutoTokenizer.from_pretrained("mrm8488/t5-base-finetuned-emotion")
-        cache.set('emotion_tokenizer', tokenizer, None)
-    return tokenizer
-'''
-
+# Function that implements the T5 emotion model and analyses user's answers for mood
+# https://huggingface.co/mrm8488/t5-base-finetuned-emotion
 def analyze_emotion(request):
     if request.method == 'GET':
-        request_id = str(uuid.uuid4())
+        request_id = str(uuid.uuid4()) # generates a random UUID to represent the request ID
         if 'moods' not in request.session:
             request.session['moods'] = []
         if 'test' not in request.session:
             request.session['test'] = []
 
         text = request.GET.get('text', '')
-        # request_id = str(time.time())
         headers = {
             'Authorization': f'Bearer {API_TOKEN}'
         }
@@ -96,6 +79,7 @@ def analyze_emotion(request):
         try:
             response = requests.post(api_url, headers=headers, json=payload)
             
+            # If the model was successfully called, get the mood analyzed by the model and append it to the moods Django session
             if response.status_code == 200:
                 emotion_response = response.json()[0]['generated_text']
                 print(emotion_response)
@@ -105,9 +89,10 @@ def analyze_emotion(request):
                 request.session.save()
                 print(request.session['moods'])
                 return JsonResponse({'moods': request.session['moods']})
+            # Most common issue experienced is the 503 error where the model is taking a while to load
             elif response.status_code == 503:
                 print(f"Model loading")
-                # Parse the estimated time from the API response and wait
+                # Parse the estimated time from the API response and wait for it send back a mood
                 estimated_time = response.json().get('estimated_time', 30)  # Provide a default in case it's not available
                 time.sleep(estimated_time)
                 # After waiting, make a new request with wait_for_model set to True
@@ -125,13 +110,11 @@ def analyze_emotion(request):
                 else:
                     return JsonResponse({'error': 'Error after waiting for model'}, status=response.status_code)
             else:
-                # Log non-200 responses for further inspection
                 print(f"Error from Hugging Face API: {response.status_code}")
                 print(f"Response content: {response.content}")  # This will give you the error message from the API
                 return JsonResponse({'error': 'Error from external API'}, status=response.status_code)
 
         except Exception as e:
-            # Log the exception details to help with debugging
             print(f"Exception occurred: {str(e)}")
 
         #request.session['moods'].sort(key=lambda x: x[0])
@@ -186,6 +169,26 @@ def get_database_songs(request):
     
     else: 
         return JsonResponse({'error': 'Not enough moods collected yet'}, status=400)
+
+@api_view(['POST'])
+def get_spotify_link(request):
+    try:
+        data = json.loads(request.body)
+        songs = data.get('songs', [])
+
+        if not isinstance(songs, list):
+            return HttpResponseBadRequest('The "songs" key should contain a list.')
+        
+        spotify_client = Spotify('d1bdc36adc1d46cfbe78e8dcaa78e656', 'ab6b386f905a4aa7a396f4cc690487bd')
+        song_links = spotify_client.song_search(songs)
+        return JsonResponse(song_links, safe=False)
+
+    except json.JSONDecodeError as e:
+        return HttpResponseBadRequest('Invalid JSON: ' + str(e))
+    
+    except Exception as e: 
+        print(str(e))
+        return HttpResponseBadRequest('An error occurred while processing the request.')
 
 def reset_moods(request):
     # This view resets the mood states

@@ -23,51 +23,69 @@ def get_random_song(moods):
     print(song_selections)
     return song_selections
 
-'''
-def get_spotify_token(client_id, client_secret):
-    auth_url = 'https://accounts.spotify.com/api/token'
-    response = requests.post(auth_url, {
-        'grant_type': 'client_credentials',
-        'client_id': client_id,
-        'client_secret': client_secret,
-    })
-    return response.json().get('access_token')
+# https://developer.spotify.com/documentation/web-api/reference/search
+# https://stackoverflow.com/questions/50394196/spotify-public-search-api
+class Spotify:
+    def __init__(self, client_id, client_secret):
+        self.client_id = client_id
+        self.client_secret = client_secret
+        self.auth_url = 'https://accounts.spotify.com/api/token'
+        self.search_url = 'https://api.spotify.com/v1/search'
+        self.token = self.get_spotify_token()
 
-def songSearch(token, songs_to_search):
-    search_url = 'https://api.spotify.com/v1/search'
-    song_urls = {}
-    
-    for song_details in songs_to_search.values():
-        params = {
-            'q': song_details,
-            'type': 'track',
-            'limit': 1
-        }
-    
-        headers = {'Authorization': f'Bearer {token}'}
+    def get_spotify_token(self):
+        response = requests.post(self.auth_url, {
+            'grant_type': 'client_credentials',
+            'client_id': self.client_id,
+            'client_secret': self.client_secret,
+        })
 
-        response = requests.get(search_url, headers=headers, params=params)
-        results = response.json().get('tracks', {}).get('items', [])
+        return response.json().get('access_token')
     
-        if results:
-            song_urls[song_details] = results[0]['external_urls']['spotify']
-        else:
-            song_urls[song_details] = "Song not found."
+    def song_search(self, songs_to_search):
+        song_info = {}
+        
+        for song_details in songs_to_search:
+            params = {
+                'q': song_details,
+                'type': 'track',
+                'limit': 1
+            }
+            headers = {'Authorization': f'Bearer {self.token}'}
+            response = requests.get(self.search_url, headers=headers, params=params)
+            results = response.json().get('tracks', {}).get('items', [])
+        
+            if results:
+                track = results[0]
+                album = track['album']
+                image_url = album['images'][0]['url'] if album['images'] else None
+                song_info[song_details] = {
+                    'song_url': track['external_urls']['spotify'],
+                    'image_url': image_url,
+                    'duration': track['duration_ms']
+                }
+            else:
+                song_info[song_details] = {
+                'spotify_url': "Song not found."
+            }
 
-    return song_urls
+        print(song_info)
+        return song_info
+
+
+''' 
+client_id = 'your_client_id'
+client_secret = 'your_client_secret'
+spotify_client = Spotify(client_id, client_secret)
 
 songs_to_search = [
-    ("bound 2", "Kanye west"),
+    ("bound 2", "Kanye West"),
     ("1train", "Asap Rocky"),
-    ("I gotta feeling", "the black eyed peas"),
+    ("I gotta feeling", "The Black Eyed Peas"),
     ("uptown funk", "Bruno Mars")
 ]
 
-   
-moods = ['Joy', 'Joy', 'Sadness', 'Anger']
-retrieved_songs = get_random_song(moods)
-token = get_spotify_token('d1bdc36adc1d46cfbe78e8dcaa78e656', 'ab6b386f905a4aa7a396f4cc690487bd')
-link = songSearch(token, retrieved_songs)
-print(token)
-print(link)
+song_links = spotify_client.song_search(songs_to_search)
+for song, link in song_links.items():
+    print(f"{song}: {link}")
 '''
