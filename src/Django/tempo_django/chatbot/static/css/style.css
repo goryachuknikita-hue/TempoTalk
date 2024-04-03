@@ -4,7 +4,7 @@ html{
     margin: 0 0 0 0;
     width: 100%;
     height: 100%;
-    background-image: radial-gradient(farthest-side at 50% 50%, rgb(26, 36, 75), rgb(36, 51, 112) );
+    background-color: #000954;
     font-family: "Trebuchet MS", Helvetica, sans-serif;
 }
 
@@ -14,11 +14,18 @@ body {
     height: inherit;
 }
 
+img{
+    margin-right: 8px;
+    float: right;
+    height: 10%;
+}
+
 * {
     box-sizing: border-box;
 }
 
 h2{
+    display: inline;
     font-size: 28px;
     font-family: 'Monday Rain', sans-serif;
     margin: 0 0 0 0;
@@ -43,9 +50,11 @@ div {
 #response{
     scroll-behavior: smooth;
     overflow-y: auto;
-    background-color: #102E4A;
+    background-image: linear-gradient(#000954, #0037bb);
     border-top-right-radius: 20px;
     border-top-left-radius: 20px;
+    border: double #0037bb;
+    border-bottom: none;
     display: flex;
     flex-direction: column;
     width: 70vw;
@@ -94,11 +103,11 @@ div {
 
 #userRes{
     float: right;
-    background-color: rgba(0, 255, 255, 0.267);
+    background-color: #613DC1;;
 }
 
 #botRes{
-    background-color: rgb(44, 62, 90);    
+    background-color: #4169E1;    
 }
 
 #chatbox{
@@ -113,7 +122,7 @@ input[type=text]{
     font-size: 12px;
     float: left;
     width: 80%;
-    background-color: #295172;
+    background-color: #0037bb;
     border-bottom-left-radius: 20px;
     bottom: 1px
 
@@ -130,12 +139,13 @@ input[type=text]:focus{
 }
 
 button{
+    overflow: hidden;
     border: none;
     float: left;
     width: 20%;
     padding: 10px;
-    background-color: #295172;
-    color: white;
+    background-color: #0037bb;
+    color: aliceblue;
     font-size: 12px;
     cursor: pointer;
     border-bottom-right-radius: 20px;
