@@ -50,10 +50,10 @@ div {
 #response{
     scroll-behavior: smooth;
     overflow-y: auto;
-    background-image: linear-gradient(#000954, #0037bb);
+    background-image: linear-gradient(#000954, #124dd6);
     border-top-right-radius: 20px;
     border-top-left-radius: 20px;
-    border: double #0037bb;
+    border: double #124dd6;
     border-bottom: none;
     display: flex;
     flex-direction: column;
@@ -93,6 +93,7 @@ div {
 }
 
 #userRes, #botRes{
+    font-size: large;
     animation: resExpand 1s;
     margin-left: 5px;
     margin-right: 5px;
@@ -122,7 +123,7 @@ input[type=text]{
     font-size: 12px;
     float: left;
     width: 80%;
-    background-color: #0037bb;
+    background-color: #124dd6;
     border-bottom-left-radius: 20px;
     bottom: 1px
 
@@ -144,7 +145,7 @@ button{
     float: left;
     width: 20%;
     padding: 10px;
-    background-color: #0037bb;
+    background-color: #124dd6;
     color: aliceblue;
     font-size: 12px;
     cursor: pointer;

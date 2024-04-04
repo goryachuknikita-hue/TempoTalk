@@ -16,12 +16,13 @@
         </div>
         <div id="chatbox">
             <input type="text" id="userInput" placeholder="Say something...">
-            <button id="sendButton" onclick="sendMessage()">Send</button>
+            <button id="sendButton" onclick="sendMessage(); hideUserTyping()" >Send</button>
         </div>
     </div>
    
 
     <script>
+        var questions_asked = 0;
         var inputField = document.getElementById('userInput');
 
         inputField.addEventListener("input", function(){
@@ -87,6 +88,7 @@
                 console.log(emotion);
 
                 $.post('/chat/', { message: userInput }, function(data) {
+                    questions_asked++;
                     var botResponse = document.createElement("div");
                     botResponse.setAttribute("id", "bot-msg");
 
@@ -97,6 +99,32 @@
                     botResponse.appendChild(botPara)
 
                     console.log(data)
+                    if (questions_asked === 4) {
+                        $.get('/get_database_songs/', function(Recommendations) {
+                            console.log('Song Recommendations:', Recommendations);
+                            
+                            $.ajax({
+                                url: '/get_spotify_link/',
+                                type: 'POST',
+                                contentType: 'application/json',
+                                data: JSON.stringify({ songs: Recommendations}),
+                                dataType: 'json',
+                                success: function(links) {
+                                    console.log('Trigger view called successfully.');
+                                    console.log('Song Links:', links); 
+                                },
+                                error: function() {
+                                    console.log('Error calling the trigger view.');
+                                }
+                            });
+
+                        }).fail(function() {
+                            console.log('Error calling the trigger view.');
+                        });
+                        
+                        questions_asked = 0;
+                    }
+
                     document.getElementById('response').appendChild(botResponse);
                     inputField.disabled = false;
                     sendButton.disabled = false;
