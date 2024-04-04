@@ -40,7 +40,7 @@ nlu:
     - "It was a rollercoaster of a day, ups and downs from [start to finish](time)."
 
 
-- intent: inform_first_answer
+- intent: inform_answer
   examples: |
 
     - I [snooze](activity) the alarm and go back to [sleep](event).
