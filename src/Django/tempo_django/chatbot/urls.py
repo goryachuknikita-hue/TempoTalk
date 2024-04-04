@@ -5,7 +5,7 @@ urlpatterns = [
     # maps any requests that go to the /chat/ URL to the chatbot_response view from views.py. 
     # This is the endpoint that the JavaScript $.post function sends data to.
     path('chat/', views.chatbot_response, name='chatbot_response'),
-    path('reset_moods/', views.reset_moods, name='reset_moods'),
+    #path('reset_moods/', views.reset_moods, name='reset_moods'),
     path('trigger_rasa_rule/', views.trigger_rasa_rule, name='trigger_rasa_rule'),
     path('analyze_emotion/', views.analyze_emotion, name='analyze_emotion'),
     path('get_database_songs/', views.get_database_songs, name='get_database_songs'),
