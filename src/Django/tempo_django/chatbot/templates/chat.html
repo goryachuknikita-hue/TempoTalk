@@ -88,20 +88,18 @@
             });
         }
 
-        $(document).ready(function() {
-            $.ajax({
-                url: '/reset_moods/',
-                type: 'GET',
-                success: function(response) {
-                    console.log('Moods reset successfully');
-                },
-                error: function(xhr, status, error) {
-                    console.error('Error resetting moods:', error);
-                }
+        $(window).on('load', function() {
+            //$.ajax({
+            //    url: '/reset_moods/',
+            //    type: 'GET',
+            //    success: function(response) {
+            //        console.log('Moods reset successfully');
+            //    },
+            //    error: function(xhr, status, error) {
+            //        console.error('Error resetting moods:', error);
+             //   }
+             triggerRule('open');
             });
-            // Replace 'greet' with the intent that you want to trigger when the page loads
-            triggerRule('open');
-        });
     </script>
 </body>
 </html>

@@ -11,8 +11,7 @@ import json
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
 API_TOKEN = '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'
-MAX_RETRIES = 3 
-RETRY_DELAY = 5 
+#MAX_RETRIES = 3 
 #tokenizer = AutoTokenizer.from_pretrained("mrm8488/t5-base-finetuned-emotion")
 #model = AutoModelForSeq2SeqLM.from_pretrained("mrm8488/t5-base-finetuned-emotion")
 
@@ -62,8 +61,6 @@ def analyze_emotion(request):
         request_id = str(uuid.uuid4()) # generates a random UUID to represent the request ID
         if 'moods' not in request.session:
             request.session['moods'] = []
-        if 'test' not in request.session:
-            request.session['test'] = []
 
         text = request.GET.get('text', '')
         headers = {
@@ -117,10 +114,6 @@ def analyze_emotion(request):
         except Exception as e:
             print(f"Exception occurred: {str(e)}")
 
-        #request.session['moods'].sort(key=lambda x: x[0])
-        #request.session.modified = True
-        #request.session['moods'] = [mood[1] for mood in request.session['moods']]
-        #request.session.modified = True
         return JsonResponse({'moods': request.session['moods']})
     else:
         return JsonResponse({'error': 'Invalid request method'}, status=405)
@@ -190,14 +183,20 @@ def get_spotify_link(request):
         print(str(e))
         return HttpResponseBadRequest('An error occurred while processing the request.')
 
+'''
 def reset_moods(request):
     # This view resets the mood states
     sender = 'user_' + get_random_string(8)
     request.session['moods'] = []
     request.session['test'] = []
     request.session['username'] = sender
+    request.session.save()
     return JsonResponse({'status': 'Moods reset'})
-
+'''
 # renders an HTML template, chat.html.
 def chat_view(request):
+    sender = 'user_' + get_random_string(8)
+    request.session['moods'] = []
+    request.session['username'] = sender
+    request.session.save()
     return render(request, 'chat.html')
