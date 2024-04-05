@@ -1,0 +1,1357 @@
+[
+  {
+    "text": "\"It was a rollercoaster of a day, ups and downs from start to finish.\"",
+    "entities": [
+      {
+        "start": 53,
+        "end": 68,
+        "value": "start to finish",
+        "entity": "time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "time",
+        "start": 29,
+        "end": 32,
+        "confidence_entity": 0.5404717922210693,
+        "value": "day",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "time",
+        "start": 53,
+        "end": 68,
+        "confidence_entity": 0.9548548460006714,
+        "value": "start to finish",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Generally, I get up and get dressed for the day.",
+    "entities": [
+      {
+        "start": 24,
+        "end": 35,
+        "value": "get dressed",
+        "entity": "activity"
+      },
+      {
+        "start": 44,
+        "end": 47,
+        "value": "day",
+        "entity": "time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "activity",
+        "start": 13,
+        "end": 16,
+        "confidence_entity": 0.5011143684387207,
+        "value": "get",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "activity",
+        "start": 24,
+        "end": 35,
+        "confidence_entity": 0.6449137330055237,
+        "value": "get dressed",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "time",
+        "start": 44,
+        "end": 47,
+        "confidence_entity": 0.8892537355422974,
+        "value": "day",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I usually start my day with a cup of coffee.",
+    "entities": [
+      {
+        "start": 16,
+        "end": 22,
+        "value": "my day",
+        "entity": "time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "time",
+        "start": 16,
+        "end": 22,
+        "confidence_entity": 0.7948970794677734,
+        "value": "my day",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "time",
+        "start": 28,
+        "end": 29,
+        "confidence_entity": 0.5286234021186829,
+        "value": "a",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I like to listen to music while exercising.",
+    "entities": [
+      {
+        "start": 2,
+        "end": 6,
+        "value": "like",
+        "entity": "emotion"
+      },
+      {
+        "start": 10,
+        "end": 25,
+        "value": "listen to music",
+        "entity": "activity"
+      },
+      {
+        "start": 32,
+        "end": 42,
+        "value": "exercising",
+        "entity": "activity"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "emotion",
+        "start": 2,
+        "end": 9,
+        "confidence_entity": 0.49706435203552246,
+        "value": "like to",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "activity",
+        "start": 10,
+        "end": 25,
+        "confidence_entity": 0.7323635220527649,
+        "value": "listen to music",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "activity",
+        "start": 32,
+        "end": 42,
+        "confidence_entity": 0.9956122636795044,
+        "value": "exercising",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Sometimes I like to read a book with music in the background.",
+    "entities": [
+      {
+        "start": 20,
+        "end": 31,
+        "value": "read a book",
+        "entity": "activity"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "emotion",
+        "start": 12,
+        "end": 16,
+        "confidence_entity": 0.5649820566177368,
+        "value": "like",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "activity",
+        "start": 20,
+        "end": 31,
+        "confidence_entity": 0.9308217763900757,
+        "value": "read a book",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "It's quite saddening to see machines potentially taking over jobs. It worries me for the future.",
+    "entities": [
+      {
+        "start": 11,
+        "end": 20,
+        "value": "saddening",
+        "entity": "emotion"
+      },
+      {
+        "start": 49,
+        "end": 60,
+        "value": "taking over",
+        "entity": "activity"
+      },
+      {
+        "start": 70,
+        "end": 77,
+        "value": "worries",
+        "entity": "emotion"
+      },
+      {
+        "start": 85,
+        "end": 95,
+        "value": "the future",
+        "entity": "time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "emotion",
+        "start": 11,
+        "end": 20,
+        "confidence_entity": 0.9998769760131836,
+        "value": "saddening",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "activity",
+        "start": 49,
+        "end": 60,
+        "confidence_entity": 0.984529435634613,
+        "value": "taking over",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "emotion",
+        "start": 70,
+        "end": 77,
+        "confidence_entity": 0.9996825456619263,
+        "value": "worries",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "time",
+        "start": 81,
+        "end": 84,
+        "confidence_entity": 0.6858601570129395,
+        "value": "for",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "time",
+        "start": 85,
+        "end": 95,
+        "confidence_entity": 0.9631131887435913,
+        "value": "the future",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I think life is all about doing as much good as you can and leaving this world a better place.",
+    "entities": [
+      {
+        "start": 32,
+        "end": 39,
+        "value": "as much",
+        "entity": "intensity"
+      },
+      {
+        "start": 40,
+        "end": 44,
+        "value": "good",
+        "entity": "emotion"
+      },
+      {
+        "start": 60,
+        "end": 67,
+        "value": "leaving",
+        "entity": "activity"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "intensity",
+        "start": 16,
+        "end": 19,
+        "confidence_entity": 0.6345187425613403,
+        "value": "all",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "intensity",
+        "start": 32,
+        "end": 39,
+        "confidence_entity": 0.9523111581802368,
+        "value": "as much",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "emotion",
+        "start": 40,
+        "end": 44,
+        "confidence_entity": 0.9987260699272156,
+        "value": "good",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "activity",
+        "start": 60,
+        "end": 67,
+        "confidence_entity": 0.9990382194519043,
+        "value": "leaving",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Yes, I'm not really sure how to react to feedback.",
+    "entities": [
+      {
+        "start": 9,
+        "end": 24,
+        "value": "not really sure",
+        "entity": "emotion"
+      },
+      {
+        "start": 32,
+        "end": 49,
+        "value": "react to feedback",
+        "entity": "activity"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "emotion",
+        "start": 9,
+        "end": 24,
+        "confidence_entity": 0.8131074905395508,
+        "value": "not really sure",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "activity",
+        "start": 29,
+        "end": 31,
+        "confidence_entity": 0.47936803102493286,
+        "value": "to",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "activity",
+        "start": 32,
+        "end": 49,
+        "confidence_entity": 0.8881075382232666,
+        "value": "react to feedback",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I appreciate it when it's given with care.",
+    "entities": [
+      {
+        "start": 2,
+        "end": 15,
+        "value": "appreciate it",
+        "entity": "emotion"
+      },
+      {
+        "start": 32,
+        "end": 41,
+        "value": "with care",
+        "entity": "intensity"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "emotion",
+        "start": 2,
+        "end": 15,
+        "confidence_entity": 0.8807369470596313,
+        "value": "appreciate it",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "emotion",
+        "start": 21,
+        "end": 23,
+        "confidence_entity": 0.7663986086845398,
+        "value": "it",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "intensity",
+        "start": 32,
+        "end": 41,
+        "confidence_entity": 0.9487216472625732,
+        "value": "with care",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Sometimes, it just reminds me of the good old days. Makes me a bit sad, honestly.",
+    "entities": [
+      {
+        "start": 19,
+        "end": 50,
+        "value": "reminds me of the good old days",
+        "entity": "event"
+      },
+      {
+        "start": 61,
+        "end": 66,
+        "value": "a bit",
+        "entity": "intensity"
+      },
+      {
+        "start": 67,
+        "end": 70,
+        "value": "sad",
+        "entity": "emotion"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "event",
+        "start": 19,
+        "end": 50,
+        "confidence_entity": 0.9295335412025452,
+        "value": "reminds me of the good old days",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "event",
+        "start": 58,
+        "end": 60,
+        "confidence_entity": 0.7926700711250305,
+        "value": "me",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "intensity",
+        "start": 61,
+        "end": 66,
+        "confidence_entity": 0.7000220417976379,
+        "value": "a bit",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "emotion",
+        "start": 67,
+        "end": 70,
+        "confidence_entity": 0.9998353719711304,
+        "value": "sad",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I love what's happening with modern cinema, the new movies are amazing.",
+    "entities": [
+      {
+        "start": 2,
+        "end": 6,
+        "value": "love",
+        "entity": "emotion"
+      },
+      {
+        "start": 7,
+        "end": 23,
+        "value": "what's happening",
+        "entity": "event"
+      },
+      {
+        "start": 48,
+        "end": 58,
+        "value": "new movies",
+        "entity": "time"
+      },
+      {
+        "start": 63,
+        "end": 70,
+        "value": "amazing",
+        "entity": "emotion"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "emotion",
+        "start": 2,
+        "end": 6,
+        "confidence_entity": 0.9986569881439209,
+        "value": "love",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "event",
+        "start": 7,
+        "end": 23,
+        "confidence_entity": 0.7550119161605835,
+        "value": "what's happening",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "event",
+        "start": 29,
+        "end": 35,
+        "confidence_entity": 0.56146240234375,
+        "value": "modern",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "time",
+        "start": 48,
+        "end": 58,
+        "confidence_entity": 0.9589794874191284,
+        "value": "new movies",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "emotion",
+        "start": 63,
+        "end": 70,
+        "confidence_entity": 0.9996398687362671,
+        "value": "amazing",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I'm not a fan, all the new movies aren't that great.",
+    "entities": [
+      {
+        "start": 4,
+        "end": 13,
+        "value": "not a fan",
+        "entity": "emotion"
+      },
+      {
+        "start": 15,
+        "end": 18,
+        "value": "all",
+        "entity": "intensity"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "emotion",
+        "start": 4,
+        "end": 13,
+        "confidence_entity": 0.8753949999809265,
+        "value": "not a fan",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "intensity",
+        "start": 15,
+        "end": 18,
+        "confidence_entity": 0.9442778825759888,
+        "value": "all",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "emotion",
+        "start": 46,
+        "end": 51,
+        "confidence_entity": 0.5494804382324219,
+        "value": "great",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I really don't like what modern films are doing.",
+    "entities": [
+      {
+        "start": 2,
+        "end": 8,
+        "value": "really",
+        "entity": "intensity"
+      },
+      {
+        "start": 9,
+        "end": 19,
+        "value": "don't like",
+        "entity": "emotion"
+      },
+      {
+        "start": 25,
+        "end": 37,
+        "value": "modern films",
+        "entity": "event"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "intensity",
+        "start": 2,
+        "end": 8,
+        "confidence_entity": 0.9859198331832886,
+        "value": "really",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "emotion",
+        "start": 9,
+        "end": 19,
+        "confidence_entity": 0.9515136480331421,
+        "value": "don't like",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "event",
+        "start": 20,
+        "end": 24,
+        "confidence_entity": 0.4715561866760254,
+        "value": "what",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "event",
+        "start": 25,
+        "end": 37,
+        "confidence_entity": 0.9635021090507507,
+        "value": "modern films",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Surprisingly well, I didn't expect to sleep so well after that night out lol.",
+    "entities": [
+      {
+        "start": 44,
+        "end": 51,
+        "value": "so well",
+        "entity": "intensity"
+      },
+      {
+        "start": 63,
+        "end": 72,
+        "value": "night out",
+        "entity": "event"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "intensity",
+        "start": 21,
+        "end": 25,
+        "confidence_entity": 0.569312334060669,
+        "value": "didn",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "intensity",
+        "start": 44,
+        "end": 51,
+        "confidence_entity": 0.8620105385780334,
+        "value": "so well",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "event",
+        "start": 63,
+        "end": 72,
+        "confidence_entity": 0.9852325916290283,
+        "value": "night out",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "The ending of The Fault in Our Stars was so sad. I cried like a baby because of it.",
+    "entities": [
+      {
+        "start": 4,
+        "end": 10,
+        "value": "ending",
+        "entity": "time"
+      },
+      {
+        "start": 14,
+        "end": 36,
+        "value": "The Fault in Our Stars",
+        "entity": "fiction"
+      },
+      {
+        "start": 44,
+        "end": 47,
+        "value": "sad",
+        "entity": "emotion"
+      },
+      {
+        "start": 51,
+        "end": 56,
+        "value": "cried",
+        "entity": "emotion"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "time",
+        "start": 4,
+        "end": 13,
+        "confidence_entity": 0.7035089731216431,
+        "value": "ending of",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "fiction",
+        "start": 14,
+        "end": 36,
+        "confidence_entity": 0.8805426955223083,
+        "value": "The Fault in Our Stars",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "emotion",
+        "start": 44,
+        "end": 47,
+        "confidence_entity": 0.9992451667785645,
+        "value": "sad",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "emotion",
+        "start": 51,
+        "end": 56,
+        "confidence_entity": 0.9996870756149292,
+        "value": "cried",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "'Jaws' made me fear the ocean for a while.",
+    "entities": [
+      {
+        "start": 15,
+        "end": 19,
+        "value": "fear",
+        "entity": "emotion"
+      },
+      {
+        "start": 34,
+        "end": 41,
+        "value": "a while",
+        "entity": "time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "emotion",
+        "start": 15,
+        "end": 19,
+        "confidence_entity": 0.9993278980255127,
+        "value": "fear",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "time",
+        "start": 30,
+        "end": 33,
+        "confidence_entity": 0.6299911141395569,
+        "value": "for",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "time",
+        "start": 34,
+        "end": 41,
+        "confidence_entity": 0.9698029160499573,
+        "value": "a while",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "'Gone Girl' took me by surprise. The twists and turns of the plot were unexpected and thrilling.",
+    "entities": [
+      {
+        "start": 23,
+        "end": 31,
+        "value": "surprise",
+        "entity": "emotion"
+      },
+      {
+        "start": 37,
+        "end": 53,
+        "value": "twists and turns",
+        "entity": "event"
+      },
+      {
+        "start": 86,
+        "end": 95,
+        "value": "thrilling",
+        "entity": "emotion"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "emotion",
+        "start": 23,
+        "end": 31,
+        "confidence_entity": 0.9980506896972656,
+        "value": "surprise",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "event",
+        "start": 37,
+        "end": 53,
+        "confidence_entity": 0.930644690990448,
+        "value": "twists and turns",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "event",
+        "start": 82,
+        "end": 85,
+        "confidence_entity": 0.7529904246330261,
+        "value": "and",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "emotion",
+        "start": 86,
+        "end": 95,
+        "confidence_entity": 0.9993785619735718,
+        "value": "thrilling",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I don't think The Godfather is very good.",
+    "entities": [
+      {
+        "start": 14,
+        "end": 27,
+        "value": "The Godfather",
+        "entity": "fiction"
+      },
+      {
+        "start": 31,
+        "end": 40,
+        "value": "very good",
+        "entity": "emotion"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "emotion",
+        "start": 2,
+        "end": 5,
+        "confidence_entity": 0.6346686482429504,
+        "value": "don",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "fiction",
+        "start": 14,
+        "end": 27,
+        "confidence_entity": 0.9819449186325073,
+        "value": "The Godfather",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "emotion",
+        "start": 31,
+        "end": 40,
+        "confidence_entity": 0.9687488079071045,
+        "value": "very good",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "It infuriates me when people say you need to go to college to be successful.",
+    "entities": [
+      {
+        "start": 3,
+        "end": 13,
+        "value": "infuriates",
+        "entity": "emotion"
+      },
+      {
+        "start": 33,
+        "end": 41,
+        "value": "you need",
+        "entity": "intensity"
+      },
+      {
+        "start": 42,
+        "end": 50,
+        "value": "to go to",
+        "entity": "activity"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "emotion",
+        "start": 3,
+        "end": 13,
+        "confidence_entity": 0.9996706247329712,
+        "value": "infuriates",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "intensity",
+        "start": 33,
+        "end": 41,
+        "confidence_entity": 0.8887478113174438,
+        "value": "you need",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "activity",
+        "start": 42,
+        "end": 50,
+        "confidence_entity": 0.5238845348358154,
+        "value": "to go to",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "activity",
+        "start": 59,
+        "end": 61,
+        "confidence_entity": 0.5713805556297302,
+        "value": "to",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I've been feeling so in love this week, my partner and I celebrated our anniversary!",
+    "entities": [
+      {
+        "start": 18,
+        "end": 20,
+        "value": "so",
+        "entity": "intensity"
+      },
+      {
+        "start": 21,
+        "end": 28,
+        "value": "in love",
+        "entity": "emotion"
+      },
+      {
+        "start": 29,
+        "end": 38,
+        "value": "this week",
+        "entity": "time"
+      },
+      {
+        "start": 57,
+        "end": 67,
+        "value": "celebrated",
+        "entity": "activity"
+      },
+      {
+        "start": 72,
+        "end": 83,
+        "value": "anniversary",
+        "entity": "event"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "emotion",
+        "start": 10,
+        "end": 17,
+        "confidence_entity": 0.8187057971954346,
+        "value": "feeling",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "intensity",
+        "start": 18,
+        "end": 20,
+        "confidence_entity": 0.9535056352615356,
+        "value": "so",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "emotion",
+        "start": 21,
+        "end": 28,
+        "confidence_entity": 0.8256251215934753,
+        "value": "in love",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "time",
+        "start": 29,
+        "end": 38,
+        "confidence_entity": 0.9483602643013,
+        "value": "this week",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "activity",
+        "start": 57,
+        "end": 67,
+        "confidence_entity": 0.9991859793663025,
+        "value": "celebrated",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "event",
+        "start": 72,
+        "end": 83,
+        "confidence_entity": 0.999249279499054,
+        "value": "anniversary",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I watched the news not too long ago and it has been making me feel really uneasy about the world we live in.",
+    "entities": [
+      {
+        "start": 2,
+        "end": 9,
+        "value": "watched",
+        "entity": "activity"
+      },
+      {
+        "start": 14,
+        "end": 18,
+        "value": "news",
+        "entity": "event"
+      },
+      {
+        "start": 19,
+        "end": 35,
+        "value": "not too long ago",
+        "entity": "time"
+      },
+      {
+        "start": 52,
+        "end": 66,
+        "value": "making me feel",
+        "entity": "activity"
+      },
+      {
+        "start": 74,
+        "end": 80,
+        "value": "uneasy",
+        "entity": "emotion"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "activity",
+        "start": 2,
+        "end": 9,
+        "confidence_entity": 0.9997461438179016,
+        "value": "watched",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "event",
+        "start": 14,
+        "end": 18,
+        "confidence_entity": 0.9983221888542175,
+        "value": "news",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "time",
+        "start": 19,
+        "end": 35,
+        "confidence_entity": 0.8678510785102844,
+        "value": "not too long ago",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "activity",
+        "start": 52,
+        "end": 66,
+        "confidence_entity": 0.8048436641693115,
+        "value": "making me feel",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "emotion",
+        "start": 74,
+        "end": 80,
+        "confidence_entity": 0.9986407160758972,
+        "value": "uneasy",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "time",
+        "start": 87,
+        "end": 90,
+        "confidence_entity": 0.49336713552474976,
+        "value": "the",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "It was my birthday 3 days ago and my friends threw a party for me which was unexpected.",
+    "entities": [
+      {
+        "start": 10,
+        "end": 18,
+        "value": "birthday",
+        "entity": "event"
+      },
+      {
+        "start": 19,
+        "end": 29,
+        "value": "3 days ago",
+        "entity": "time"
+      },
+      {
+        "start": 45,
+        "end": 50,
+        "value": "threw",
+        "entity": "activity"
+      },
+      {
+        "start": 53,
+        "end": 58,
+        "value": "party",
+        "entity": "event"
+      },
+      {
+        "start": 76,
+        "end": 86,
+        "value": "unexpected",
+        "entity": "emotion"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "event",
+        "start": 10,
+        "end": 18,
+        "confidence_entity": 0.9989952445030212,
+        "value": "birthday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "time",
+        "start": 19,
+        "end": 29,
+        "confidence_entity": 0.9924333095550537,
+        "value": "3 days ago",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "activity",
+        "start": 45,
+        "end": 50,
+        "confidence_entity": 0.99974125623703,
+        "value": "threw",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "event",
+        "start": 53,
+        "end": 58,
+        "confidence_entity": 0.998969316482544,
+        "value": "party",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  }
+]
