@@ -92,6 +92,10 @@ div {
     animation: typing 1s infinite;
 }
 
+a {
+    color:aliceblue;
+}
+
 #userRes, #botRes{
     font-size: large;
     animation: resExpand 1s;

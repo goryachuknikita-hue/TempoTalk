@@ -110,8 +110,29 @@
                                 data: JSON.stringify({ songs: Recommendations}),
                                 dataType: 'json',
                                 success: function(links) {
+
+                                    var botResponse = document.createElement("div");
+                                    botResponse.setAttribute("id", "bot-msg");
+
+                                    var botPara = document.createElement("p");
+                                    botPara.setAttribute("id", "botRes");
+                                    
                                     console.log('Trigger view called successfully.');
-                                    console.log('Song Links:', links); 
+                                    console.log('Song Links:', links);
+                                    console.log(typeof links);
+
+
+                                    
+                                   Object.entries(links).forEach(link => {
+                                        const [key, value] = link;
+                                        filterForURL(value, "song_url", key);
+                                        console.log(key);
+
+                                    });
+
+                                    botResponse.appendChild(botPara);
+
+                                    document.getElementById('response').appendChild(botResponse); 
                                 },
                                 error: function() {
                                     console.log('Error calling the trigger view.');
@@ -171,6 +192,30 @@
             });
 
             autoScroll();
+        }
+
+        function filterForURL(obj, key, name){
+            const filtered = [];
+
+            var botResponse = document.createElement("div");
+            botResponse.setAttribute("id", "bot-msg");
+            var botPara = document.createElement("p");
+            botPara.setAttribute("id", "botRes");
+
+            Object.entries(obj).forEach(entry =>{
+                const [objkey, value] = entry;
+                if (objkey === key){filtered.push(value)
+                    var nodeLink = document.createElement("a");
+                    nodeLink.textContent = name;
+                    nodeLink.setAttribute("href", value);
+                    nodeLink.setAttribute("target", "_blank");
+                    botPara.appendChild(nodeLink);
+                };
+                botResponse.appendChild(botPara);
+
+                document.getElementById('response').appendChild(botResponse); 
+            })
+            
         }
         
         function autoScroll(){
