@@ -14,7 +14,7 @@ body {
     height: inherit;
 }
 
-img{
+#logo{
     margin-right: 8px;
     float: right;
     height: 10%;
@@ -92,8 +92,35 @@ div {
     animation: typing 1s infinite;
 }
 
+#song_pic {
+    border-radius: 10px;
+    height: 100px;
+    width: auto;
+    margin-left: 5px;
+}
+
 a {
     color:aliceblue;
+}
+
+
+::-webkit-scrollbar {
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track{
+    margin-top: 10px;
+    background-color: transparent;
+}
+
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: aliceblue;
+}
+
+#bot-msg{
+    height: fit-content;
 }
 
 #userRes, #botRes{
@@ -104,6 +131,7 @@ a {
     border-radius: 12px;
     padding: 5px;
     width: fit-content;
+    height: max-content;
 }
 
 #userRes{

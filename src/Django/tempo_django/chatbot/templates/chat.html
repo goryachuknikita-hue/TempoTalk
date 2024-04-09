@@ -9,7 +9,7 @@
 </head>
 <body>
     <h2>Chat with our Bot</h2>
-    <img src="static\temp logo.png" alt="TempoTalk">
+    <img id="logo" src="static\temp logo.png" alt="TempoTalk">
 
     <div id="contain">
         <div id="response"> 
@@ -94,7 +94,12 @@
 
                     var botPara = document.createElement("p");
                     botPara.setAttribute("id", "botRes");
-                    var botTextNode = document.createTextNode(data[0].text);
+                    if(data.length === 0){
+                        var botTextNode = document.createTextNode("I'm sorry, I didn't understand that. Could we reload the page and start again?");
+                        inputField.disabled = true;
+                        sendButton.disabled = true;
+                    }
+                    else{var botTextNode = document.createTextNode(data[0].text);}
                     botPara.appendChild(botTextNode);
                     botResponse.appendChild(botPara)
 
@@ -125,7 +130,7 @@
                                     
                                    Object.entries(links).forEach(link => {
                                         const [key, value] = link;
-                                        filterForURL(value, "song_url", key);
+                                        filterForURL(value, key);
                                         console.log(key);
 
                                     });
@@ -147,8 +152,14 @@
                     }
 
                     document.getElementById('response').appendChild(botResponse);
-                    inputField.disabled = false;
-                    sendButton.disabled = false;
+                    if(data.length === 0){
+                        inputField.disabled = true;
+                        sendButton.disabled = true;
+                    }
+                    else{
+                        inputField.disabled = false;
+                        sendButton.disabled = false;
+                    }
 
                     autoScroll();
 
@@ -194,7 +205,7 @@
             autoScroll();
         }
 
-        function filterForURL(obj, key, name){
+        function filterForURL(obj, name){
             const filtered = [];
 
             var botResponse = document.createElement("div");
@@ -204,18 +215,29 @@
 
             Object.entries(obj).forEach(entry =>{
                 const [objkey, value] = entry;
-                if (objkey === key){filtered.push(value)
+                if (objkey === "image_url"){
+                    var picture = document.createElement("img");
+                    picture.src = value;
+                    picture.setAttribute("id", "song_pic")
+                    botResponse.appendChild(picture);
+                };
+                if (objkey === "song_url"){filtered.push(value)
+                    var naa = document.createTextNode(name);
                     var nodeLink = document.createElement("a");
-                    nodeLink.textContent = name;
+                    nodeLink.textContent = "click here to listen";
                     nodeLink.setAttribute("href", value);
                     nodeLink.setAttribute("target", "_blank");
+                    botPara.appendChild(naa);
+                    botPara.appendChild(document.createElement("br"));
                     botPara.appendChild(nodeLink);
-                };
-                botResponse.appendChild(botPara);
+                }     
+            });
 
-                document.getElementById('response').appendChild(botResponse); 
-            })
-            
+            botResponse.appendChild(botPara);
+
+            document.getElementById('response').appendChild(botResponse);
+
+            autoScroll();
         }
         
         function autoScroll(){
