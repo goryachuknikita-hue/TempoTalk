@@ -8,14 +8,14 @@
     <link rel="stylesheet" href="static\css\style.css?{ % now "U" % }">
 </head>
 <body>
-    <h2>Chat with our Bot</h2>
+    <h2>TempoTalk</h2>
     <img id="logo" src="static\temp logo.png" alt="TempoTalk">
 
     <div id="contain">
         <div id="response"> 
         </div>
         <div id="chatbox">
-            <input type="text" id="userInput" placeholder="Say something...">
+            <input type="text" id="userInput" placeholder="Type here">
             <button id="sendButton" onclick="sendMessage(); hideUserTyping()" >Send</button>
         </div>
     </div>
@@ -105,51 +105,12 @@
 
                     console.log(data)
                     if (questions_asked === 4) {
-                        $.get('/get_database_songs/', function(Recommendations) {
-                            console.log('Song Recommendations:', Recommendations);
-                            
-                            $.ajax({
-                                url: '/get_spotify_link/',
-                                type: 'POST',
-                                contentType: 'application/json',
-                                data: JSON.stringify({ songs: Recommendations}),
-                                dataType: 'json',
-                                success: function(links) {
 
-                                    var botResponse = document.createElement("div");
-                                    botResponse.setAttribute("id", "bot-msg");
-
-                                    var botPara = document.createElement("p");
-                                    botPara.setAttribute("id", "botRes");
-                                    
-                                    console.log('Trigger view called successfully.');
-                                    console.log('Song Links:', links);
-                                    console.log(typeof links);
-
-
-                                    
-                                   Object.entries(links).forEach(link => {
-                                        const [key, value] = link;
-                                        filterForURL(value, key);
-                                        console.log(key);
-
-                                    });
-
-                                    botResponse.appendChild(botPara);
-
-                                    document.getElementById('response').appendChild(botResponse); 
-                                },
-                                error: function() {
-                                    console.log('Error calling the trigger view.');
-                                }
-                            });
-
-                        }).fail(function() {
-                            console.log('Error calling the trigger view.');
-                        });
-                        
+                        RecommendSongs();
                         questions_asked = 0;
+                        
                     }
+                    
 
                     document.getElementById('response').appendChild(botResponse);
                     if(data.length === 0){
@@ -182,6 +143,8 @@
                     autoScroll();
 
                     hideBotTyping();
+                    
+                    
                 });
             
             }).fail(function(xhr, textStatus, errorThrown) {
@@ -203,41 +166,116 @@
             });
 
             autoScroll();
+            
         }
 
-        function filterForURL(obj, name){
+
+        function FinalResults(links){
             const filtered = [];
 
+
+            Object.entries(links).forEach(link => {
+                const [name, obj] = link;
+
+                var botResponse = document.createElement("div");
+                botResponse.setAttribute("id", "bot-msg");
+                var botPara = document.createElement("p");
+                botPara.setAttribute("id", "SongRes");
+                
+                console.log(name);
+                Object.entries(obj).reverse().forEach(entry =>{
+                    const [objkey, value] = entry;
+                        
+                        if (objkey === "song_url"){filtered.push(value)
+                            var naa = document.createTextNode(name);
+                            var nodeLink = document.createElement("a");
+                            nodeLink.textContent = "click here to listen";
+                            nodeLink.setAttribute("href", value);
+                            nodeLink.setAttribute("target", "_blank");
+                            botPara.appendChild(naa);
+                            botPara.appendChild(document.createElement("br"));
+                            botPara.appendChild(nodeLink);
+                        };
+                        
+                        if (objkey === "image_url"){
+                            var picture = document.createElement("img");
+                            picture.src = value;
+                            picture.setAttribute("id", "song_pic")
+                            botResponse.appendChild(picture);
+                        };
+                        
+
+                    });
+
+                    botResponse.appendChild(botPara);
+
+                    document.getElementById('response').appendChild(botResponse);
+
+                    autoScroll();
+                
+
+            });
+        }
+
+        function FinishButtons(){
             var botResponse = document.createElement("div");
             botResponse.setAttribute("id", "bot-msg");
-            var botPara = document.createElement("p");
-            botPara.setAttribute("id", "botRes");
+            var Reloader = document.createElement("button");
+            Reloader.setAttribute("id", "ReloadButton");
+            Reloader.setAttribute("onclick", "window.location.reload()");
+            Reloader.textContent = "Want to try again?";
+            var MoreSong = document.createElement("button");
+            MoreSong.setAttribute("id", "MoreButton");
+            MoreSong.setAttribute("onclick", "RecommendSongs()");
+            MoreSong.textContent = "Want some more songs?";
 
-            Object.entries(obj).forEach(entry =>{
-                const [objkey, value] = entry;
-                if (objkey === "image_url"){
-                    var picture = document.createElement("img");
-                    picture.src = value;
-                    picture.setAttribute("id", "song_pic")
-                    botResponse.appendChild(picture);
-                };
-                if (objkey === "song_url"){filtered.push(value)
-                    var naa = document.createTextNode(name);
-                    var nodeLink = document.createElement("a");
-                    nodeLink.textContent = "click here to listen";
-                    nodeLink.setAttribute("href", value);
-                    nodeLink.setAttribute("target", "_blank");
-                    botPara.appendChild(naa);
-                    botPara.appendChild(document.createElement("br"));
-                    botPara.appendChild(nodeLink);
-                }     
-            });
-
-            botResponse.appendChild(botPara);
+            botResponse.appendChild(Reloader);
+            botResponse.appendChild(MoreSong);
 
             document.getElementById('response').appendChild(botResponse);
-
+            
+            inputField.disabled = true;
+            sendButton.disabled = true;
+            
             autoScroll();
+
+        }
+
+        function RecommendSongs(){
+            $.get('/get_database_songs/', function(Recommendations) {
+                console.log('Song Recommendations:', Recommendations);
+                
+                $.ajax({
+                    url: '/get_spotify_link/',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ songs: Recommendations}),
+                    dataType: 'json',
+                    success: function(links) {
+
+                        var botResponse = document.createElement("div");
+                        botResponse.setAttribute("id", "bot-msg");
+
+                        var botPara = document.createElement("p");
+                        botPara.setAttribute("id", "botRes");
+                        
+                        console.log('Trigger view called successfully.');
+                        console.log('Song Links:', links);
+                        console.log(typeof links);
+
+                        FinalResults(links);
+                        FinishButtons();                               
+                        
+                    },
+                    error: function() {
+                        console.log('Error calling the trigger view.');
+                    }
+                });
+
+            }).fail(function() {
+                console.log('Error calling the trigger view.');
+            });
+
         }
         
         function autoScroll(){

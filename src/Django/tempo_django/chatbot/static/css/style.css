@@ -17,7 +17,7 @@ body {
 #logo{
     margin-right: 8px;
     float: right;
-    height: 10%;
+    height: 12vh;
 }
 
 * {
@@ -63,7 +63,7 @@ div {
     overflow-wrap: break-word;
     word-wrap: normal;
     clear: both;
-    height: 88vh;
+    height: 87vh;
     min-height: fit-content;
 }
 
@@ -92,12 +92,7 @@ div {
     animation: typing 1s infinite;
 }
 
-#song_pic {
-    border-radius: 10px;
-    height: 100px;
-    width: auto;
-    margin-left: 5px;
-}
+
 
 a {
     color:aliceblue;
@@ -134,13 +129,36 @@ a {
     height: max-content;
 }
 
+#SongRes{
+    font-family: 'Monday Rain', sans-serif;
+    font-size: 3vh;
+    animation: resExpand 1s;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 12px;
+    padding: 7px;
+    width: fit-content;
+    height: max-content;
+
+}
+
 #userRes{
     float: right;
     background-color: #613DC1;;
 }
 
-#botRes{
+#botRes, #SongRes{
     background-color: #4169E1;    
+}
+
+#song_pic {
+    display: block;
+    animation: resExpand 1s;
+    border-radius: 10px;
+    height: 30vh;
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 #chatbox{
@@ -153,7 +171,7 @@ input[type=text]{
     height: 7vh;
     border: none;
     padding: 10px;
-    font-size: 2vh;
+    font-size: large;
     float: left;
     width: 80%;
     background-color: #124dd6;
@@ -168,10 +186,23 @@ input[type=text]:focus{
 
 ::placeholder{
     color: aliceblue;
+    font-family: 'Monday Rain', sans-serif;
     
 }
 
-button{
+#ReloadButton, #MoreButton{
+    font-family: 'Monday Rain', sans-serif;
+    height: 7vh;
+    overflow: hidden;
+    border: none;
+    width: 20%;
+    padding: 10px;
+    border-radius: 20px;
+    background-color: #4169E1;
+    color: aliceblue;  
+}
+
+#sendButton{
     height: 7vh;
     overflow: hidden;
     border: none;
@@ -180,11 +211,12 @@ button{
     padding: 10px;
     background-color: #124dd6;
     color: aliceblue;
-    font-size: 2vh;
+    font-size: large;
     cursor: pointer;
     border-bottom-right-radius: 20px;
     transition: 0.4s;
     bottom: 1px;
+    font-family: 'Monday Rain', sans-serif;
 }
 
 button:hover {
