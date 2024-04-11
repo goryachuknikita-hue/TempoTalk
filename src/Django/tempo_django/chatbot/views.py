@@ -116,7 +116,7 @@ def analyze_emotion(request):
 
         return JsonResponse({'moods': request.session['moods']})
     else:
-        return JsonResponse({'error': 'Invalid request method'}, status=405)
+        return JsonResponse({'error': 'Invalid request method'}, status=405) 
 
 '''
 def analyze_emotion(request):
@@ -142,7 +142,7 @@ def analyze_emotion(request):
 '''
             
 def get_database_songs(request):
-    if 'moods' in request.session and len(request.session['moods']) == 4:
+    if 'moods' in request.session and len(request.session['moods']):
         moods_gathered = [mood['mood'] for mood in request.session['moods'][:4]]
         song_selections = get_random_song(moods_gathered)
 
@@ -156,8 +156,7 @@ def get_database_songs(request):
             song_selections.extend(more_songs_for_mood)
             moods_gathered.append(common_mood)
 
-        request.session['song_recommendations'] = song_selections
-        request.session.modified = True
+        song_selections = song_selections[:4]
         return JsonResponse(song_selections, safe=False)
     
     else: 
@@ -197,6 +196,7 @@ def reset_moods(request):
 def chat_view(request):
     sender = 'user_' + get_random_string(8)
     request.session['moods'] = []
+    request.session['song_recommendations'] = []
     request.session['username'] = sender
     request.session.save()
     return render(request, 'chat.html')
