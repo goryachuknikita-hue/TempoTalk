@@ -1,20 +1,18 @@
-from unittest import mock
 from django.db import IntegrityError
 from django.test import Client, TestCase
 import unittest
 from django.urls import reverse
-from unittest.mock import MagicMock, patch
+from unittest.mock import Mock, patch
 from .views import *
 from .models import *
-from chatbot import views
 from .utils import get_random_song, Spotify
 from django.http import JsonResponse
 import json
-import random
 
 # https://stackoverflow.com/questions/28817342/django-unittest-with-mock
 # https://stackoverflow.com/questions/21982136/how-can-i-set-session-data-from-inside-a-django-test
 # https://www.youtube.com/watch?v=N_HLNV2UQjg
+# https://docs.python.org/3/library/unittest.mock.html#magicmock-and-magic-method-support
 
 # Function to test the get_database_songs function in views.py
 # This function returns the songs from the databse based on the moods gathered that are in the session
@@ -69,7 +67,6 @@ class TestGetDatabaseSongs(unittest.TestCase):
         self.assertEqual(len(response.json()), 4)
         mock_get_random_song.assert_called_with(['Joy'])
 
-
 # Function to test the databse models that are a representation of our postgres database
 class TestModels(unittest.TestCase):
     def test_model_songs(self):
@@ -100,6 +97,8 @@ class TestModels(unittest.TestCase):
         with self.assertRaises(IntegrityError):
             MoodSong.objects.create(mood=m)
 
+# This Tests the get_spofity function to make sure when 4 song names and artists are passed as strings,
+# the correct items are returned from spotify. There will always be 4 songs passed to the function.            
 @patch("chatbot.utils.Spotify", autospec=True)
 class TestGetSpotifyLink(unittest.TestCase):
     #maxDiff = None
@@ -121,9 +120,9 @@ class TestGetSpotifyLink(unittest.TestCase):
                 'duration': 287906
             },
             'Breathe Me - Sia': {
-                'song_url': 'https://open.spotify.com/track/37JmUbbwzKgfe30B8Sm670',
-                'image_url': 'https://i.scdn.co/image/ab67616d0000b273087c1aa3de723eb5d596d5e4', 
-                'duration': 274933
+                'song_url': 'https://open.spotify.com/track/2Bo0hh0yoQReC4reJav5DT',
+                'image_url': 'https://i.scdn.co/image/ab67616d0000b2736d915e88ca70c17d80051772', 
+                'duration': 272066
             },
             'Smile at You - Fleetwood Mac': {
                 'song_url': 'https://open.spotify.com/track/1oMHfIvmel8qvyshUWXaMT', 
@@ -139,6 +138,8 @@ class TestGetSpotifyLink(unittest.TestCase):
         self.assertIsInstance(response, JsonResponse)
         self.assertEqual(response.json(), mock_spotify.return_value.song_search.return_value)
 
+# This tests the rendering of the chatbot html page so that when it is reloaded or opened, the moods session list is set
+# along with the unique user id for the session
 class TestChatView(unittest.TestCase):
     
     def setUp(self):
@@ -153,28 +154,110 @@ class TestChatView(unittest.TestCase):
         self.assertIn('username', self.client.session)
         self.assertTrue(self.client.session['username'].startswith('user_'))
 
-class TestSongSelection(unittest.TestCase):
+# This tests the analyze_emotion function that categories the user's input into a mood. 
+# Checks that moods are returned, the mood session list is updated and the 503 error is handled correctly
+@patch("chatbot.views.requests.post", autospec=True)
+class TestAnalyzeEmotion(unittest.TestCase):
     def setUp(self):
         self.client = Client()
-        self.mood_joy = Mood.objects.create(name="Joy")
-        self.mood_sad = Mood.objects.create(name="Sadness")
-        self.mood_anger = Mood.objects.create(name="Anger")
-        self.song1 = Songs.objects.create(title="Test Song Joy", artist="Testing")
-        self.song2 = Songs.objects.create(title="Song Test Joy", artist="Tested")
-        self.song3 = Songs.objects.create(title="Test Sad Song", artist="Another Test")
-        self.song4 = Songs.objects.create(title="Sad Song Test", artist="Tested")
-        self.song5 = Songs.objects.create(title="Anger Test Song", artist="Tester")
-        self.joy_song = MoodSong.objects.create(song=self.song1, mood=self.mood_joy)
-        self.joy_song2 = MoodSong.objects.create(song=self.song2, mood=self.mood_joy)
-        self.sad_song = MoodSong.objects.create(song=self.song3, mood=self.mood_sad)
-        self.sad_song2 = MoodSong.objects.create(song=self.song4, mood=self.mood_sad)
-        self.anger_song = MoodSong.objects.create(song=self.song5, mood=self.mood_anger)
+
+    def test_valid_response_with_no_moods_in_session(self, mock_post):
+        session = self.client.session
+        session['moods'] = []
+        session.save()
+        
+        mock_response = Mock(status_code=200)
+        mock_response.json.return_value = [{'generated_text': 'Joy'}]
+        mock_post.return_value = mock_response
+
+        response = self.client.get('/analyze_emotion/', {'text': 'I am feeling great!'})
+        response_data = json.loads(response.content)
+
+        self.assertIn('moods', self.client.session)
+        self.assertEqual(len(self.client.session['moods']), 1)
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue('id' in response_data['moods'][0])
+        self.assertEqual(response_data['moods'][0]['mood'], 'Joy')
+
+    def test_valid_response_with_moods_in_session(self, mock_post):
+        session = self.client.session
+        session['moods'] = [{'id': '11111-111-111-1111111', 'mood': 'Joy'}]
+        session.save()
+
+        mock_response = Mock(status_code=200)
+        mock_response.json.return_value = [{'generated_text': 'Love'}]
+        mock_post.return_value = mock_response
+
+        response = self.client.get('/analyze_emotion/', {'text': 'I love going to the cinema'})
+        response_data = json.loads(response.content)
+
+        self.assertIn('moods', self.client.session)
+        self.assertEqual(len(self.client.session['moods']), 2)
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue('id' in response_data['moods'][1])
+        self.assertEqual(response_data['moods'][1]['mood'], 'Love')
+
+    def test_model_loading_503(self, mock_post):
+        session = self.client.session
+        session['moods'] = []
+        session.save()
+
+        first_response = Mock(status_code=503)
+        first_response.json.return_value = {'estimated_time': 5}
+
+        second_response = Mock(status_code=200)
+        second_response.json.return_value = [{'generated_text': 'Sadness'}]
+        mock_post.side_effect = [first_response, second_response]
+
+        response = self.client.get('/analyze_emotion/', {'text': 'I dont like it as much anymore'})
+        response_data = json.loads(response.content)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response_data['moods'][0]['mood'], 'Sadness')
+
+# This function tests the get_random_song function in utils.py. Checks to see that songs are returned correctly to a corresponding mood.
+# Makes sures that there is also no duplicate and that the filtering of the database is correct.
+class TestGetRandomSong(unittest.TestCase):
     
-    def test_available_songs_query(self):
-        selected_songs = [self.song3]
-        mood = Mood.objects.get(name__iexact="Sadness")
+    def test_songs_match_moods(self):
+        song_selections = get_random_song(["Joy", "Sadness"])
 
-        available_songs = Songs.objects.filter(moodsong__mood=mood).exclude(id__in=[song.id for song in selected_songs])
+        self.assertEqual(len(song_selections), 2)
 
-        self.assertIn(self.song2, available_songs)
-        self.assertNotIn(self.song3, available_songs)
+        for selection in song_selections:
+            title, artist = selection.split(' - ')
+            song = Songs.objects.get(title=title, artist=artist)
+            songs_mood = Mood.objects.filter(moodsong__song=song)
+            self.assertTrue(songs_mood.exists())
+            self.assertTrue(songs_mood.filter(name__in=["Joy", "Sadness"]).exists())
+
+    def test_duplicate_moods(self):
+        song_selections = get_random_song(["Anger", "Anger"])
+
+        self.assertEqual(len(song_selections), 2)
+        self.assertEqual(len(set(song_selections)), 2)
+
+        anger_mood = Mood.objects.get(name="Anger")
+
+        for selection in song_selections:
+            title, artist = selection.split(' - ')
+            song = Songs.objects.get(title=title, artist=artist)
+            self.assertTrue(MoodSong.objects.filter(song=song, mood=anger_mood).exists())
+
+    def test_exclusion_of_selected_songs(self):
+        song_selections_joy = get_random_song(["Joy", "Joy"])
+        song_selections_anger = get_random_song(["Anger"])
+
+        joy_songs = set()
+        for selection in song_selections_joy:
+            title, artist = selection.split(' - ')
+            song = Songs.objects.get(title=title, artist=artist)
+            joy_songs.add(song)
+
+        anger_songs = set()
+        for selection in song_selections_anger:
+            title, artist = selection.split(' - ')
+            song = Songs.objects.get(title=title, artist=artist)
+            anger_songs.add(song)
+
+        self.assertTrue(joy_songs.isdisjoint(anger_songs))
