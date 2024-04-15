@@ -9,7 +9,20 @@
 </head>
 <body>
     <h2>TempoTalk</h2>
+    <button id="helpButton" onclick= "togglePopup()"> Need help? Click me!</button>
     <img id="logo" src="static\temp logo.png" alt="TempoTalk">
+
+        <div id="popup">
+            <h2>Welcome to TempoTalk!</h2>
+            <p>Here's a quick guide on how amazing tool works:</p>
+            <ul>
+                <li>TempoTalk will ask you a few question to discern your mood</li>
+                <li>Once Tempo finishes its' analysis, it will send you a list of songs</li>
+                <li>These songs are representative of your current mood based off your responses to Tempo</li>
+                <li>We recommend using full sentences for the best results</li>
+            </ul>
+            <p>That's all you need to know, we hope you enjoy your time with TempoTalk!</p>
+        </div> 
 
     <div id="contain">
         <div id="response"> 
@@ -310,6 +323,17 @@
             if (typeBubble) {
                 typeBubble.remove();
             }
+        }
+
+        function togglePopup(){
+            
+            if(document.getElementById("popup").style.display === "block"){
+                document.getElementById("popup").style.display = "none";
+            }
+            else{
+                document.getElementById("popup").style.display = "block";
+            }
+
         }
         
         // This function is to trigger the dialogue of the chatbot when the webpage is loaded

@@ -8,7 +8,7 @@ html{
     font-family: "Trebuchet MS", Helvetica, sans-serif;
 }
 
-body {
+body{
     margin: 0 0 0 0;
     width: inherit;
     height: inherit;
@@ -31,6 +31,35 @@ h2{
     margin: 0 0 0 0;
     padding: 5px;
     color: aliceblue;
+}
+
+#helpButton{
+    cursor: pointer;
+    font-family: 'Monday Rain', sans-serif;
+    height: 3vh;
+    overflow: hidden;
+    border: none;
+    width: 20%;
+    padding: 5px;
+    border-radius: 20px;
+    background-color: #4169E1;
+    color: aliceblue;
+    transition: 0.4s;  
+}
+
+#popup{
+    font-family: 'Monday Rain', sans-serif;
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #4169E1;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1;
 }
 
 #contain{
@@ -191,6 +220,7 @@ input[type=text]:focus{
 }
 
 #ReloadButton, #MoreButton{
+    cursor: pointer;
     font-family: 'Monday Rain', sans-serif;
     height: 7vh;
     overflow: hidden;
@@ -199,7 +229,8 @@ input[type=text]:focus{
     padding: 10px;
     border-radius: 20px;
     background-color: #4169E1;
-    color: aliceblue;  
+    color: aliceblue;
+    transition: 0.4s;
 }
 
 #sendButton{
@@ -219,11 +250,25 @@ input[type=text]:focus{
     font-family: 'Monday Rain', sans-serif;
 }
 
-button:hover {
+#sendButton:hover {
     background-color: aliceblue;
     color: #295172;
 }
 
+#ReloadButton:hover {
+    background-color: aliceblue;
+    color: #295172;
+}
+
+#MoreButton:hover {
+    background-color: aliceblue;
+    color: #295172;
+}
+
+#helpButton:hover {
+    background-color: aliceblue;
+    color: #295172;
+}
 
 @keyframes fadein {
     from { opacity: 0; }
