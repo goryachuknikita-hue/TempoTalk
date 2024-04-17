@@ -9,6 +9,12 @@ from .utils import get_random_song, Spotify
 from collections import Counter
 import json
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+from django.shortcuts import render
+
+
+
+def test_page(request):
+    return render(request, "test.html")
 
 API_TOKEN = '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'
 #MAX_RETRIES = 3 

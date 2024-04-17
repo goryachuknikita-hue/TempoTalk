@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Tests</title>
+    <link rel="stylesheet" href="https://code.jquery.com/qunit/qunit-2.17.2.css">
+    <script src="https://code.jquery.com/qunit/qunit-2.17.2.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sinon.js/11.1.1/sinon.min.js"></script>
+</head>
+<body>
+
+    <div id="qunit"></div>
+    <div id="qunit-fixture"></div>
+    <div id="contain">
+        <div id="response" style = "height: 10px"> 
+        </div>
+        <div id="chatbox">
+            <input type="text" id="userInput" placeholder="Type here">
+            <button id="sendButton" onclick="sendMessage(); hideUserTyping()" >Send</button>
+        </div>
+    </div>
+
+    <script src="static\js\functions.js">
+    </script>
+    <script>
+        QUnit.test("input event listener function", function(assert) {
+            // Arrange: Create a fake input field and attach the event listener to it
+            var inputField = document.createElement("input");
+            var textBox = ""; // Initial textBox value
+            var typingUsr = document.createElement("div");
+             typingUsr.setAttribute("id", "typingUsr");
+            var calledShow = false;
+            var calledHide = false;
+        
+            function showUserTyping() {
+                calledShow = true;
+                calledHide = false;
+            }
+        
+            function hideUserTyping() {
+                calledHide = true;
+                calledShow = false;
+            }
+        
+            inputField.addEventListener("input", function(){
+                textBox = inputField.value;
+                if (textBox !== ""){
+                    if(document.querySelector("#typingUsr")){
+                        return;
+                    }
+                    else {
+                        showUserTyping();
+                    }
+                }
+                else {
+                    hideUserTyping();
+                }
+            });
+
+            inputField.value = "";
+            inputField.dispatchEvent(new Event('input'));
+        
+            assert.ok(calledHide, "hideUserTyping should be called when textBox is empty");
+            assert.notOk(calledShow, "showUserTyping should not be called when textBox is empty");
+        
+            inputField.value = "Some text";
+            inputField.dispatchEvent(new Event('input'));
+        
+            assert.notOk(calledHide, "hideUserTyping should not be called when textBox is not empty");
+            assert.ok(calledShow, "showUserTyping should be called when textBox is not empty");
+        
+        });
+
+        QUnit.test("FinishButtons test function", function(assert) {        
+            // Act: Call the FinishButtons function
+            FinishButtons();
+        
+            // Assert: Check if bot response is added to response div
+            assert.equal(document.getElementById('response').children.length, 1, "Bot response should be added to response div");
+        
+            // Assert: Check if Reloader button is created with correct attributes and text content
+            var reloaderButton = document.getElementById('response').querySelector("#ReloadButton");
+            assert.ok(reloaderButton, "Reloader button should be created");
+            assert.equal(reloaderButton.tagName, "BUTTON", "Reloader button should be a button element");
+            assert.equal(reloaderButton.textContent, "Want to try again?", "Reloader button should have correct text content");
+            assert.equal(reloaderButton.getAttribute("onclick"), "window.location.reload()", "Reloader button should have correct onclick attribute");
+        
+            // Assert: Check if MoreSong button is created with correct attributes and text content
+            var moreSongButton = document.getElementById('response').querySelector("#MoreButton");
+            assert.ok(moreSongButton, "MoreSong button should be created");
+            assert.equal(moreSongButton.tagName, "BUTTON", "MoreSong button should be a button element");
+            assert.equal(moreSongButton.textContent, "Want some more songs?", "MoreSong button should have correct text content");
+            assert.equal(moreSongButton.getAttribute("onclick"), "RecommendSongs()", "MoreSong button should have correct onclick attribute");
+        
+            // Assert: Check if input field and send button are disabled
+            assert.ok(inputField.disabled, "Input field should be disabled");
+            assert.ok(sendButton.disabled, "Send button should be disabled");
+                
+            // Clean up: Remove fake DOM elements
+            document.getElementById('response').removeChild(document.getElementById('bot-msg'));
+        });
+        
+        sinon.stub(window, 'triggerRule');
+    </script>
+
+</body>
+</html>
