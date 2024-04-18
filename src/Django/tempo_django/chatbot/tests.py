@@ -261,3 +261,36 @@ class TestGetRandomSong(unittest.TestCase):
             anger_songs.add(song)
 
         self.assertTrue(joy_songs.isdisjoint(anger_songs))
+
+@patch('requests.post', autospec=True)
+class TestIntegrationTesting(unittest.TestCase):
+    def setUp(self):
+        self.client = Client()
+
+    def test_chatbot_interaction(self, mock_post):
+        session = self.client.session
+        session['username'] = 'user_27362781'
+        session.save()
+
+        mock_post.return_value.json.return_value = {"responses": ["How has work been recently?"]}
+
+        response = self.client.post('/chat/', {'message': 'My day has been good'}, content_type='application/json')
+
+        self.assertIn('username', self.client.session)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.json()), 1)
+        self.assertIn('How has work been recently?', response.json()['responses'])
+    
+    def test_conversation_start_via_trigger_function(self, mock_post):
+        session = self.client.session
+        session['username'] = 'user_27362781'
+        session.save()
+
+        mock_post.return_value.json.return_value = {"responses": ["How was your day today?"]}
+
+        response = self.client.post('/trigger_rasa_rule/', {'intent': 'open'}, content_type='application/json')
+
+        self.assertIn('username', self.client.session)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.json()), 1)
+        self.assertIn('How was your day today?', response.json()['responses'])
