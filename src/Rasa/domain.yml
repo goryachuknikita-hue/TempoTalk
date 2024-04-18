@@ -2,24 +2,7 @@ version: "3.1"
 
 intents:
   - open
-  - inform_first_answer
-  #- inform_second_answer
-  #- inform_third_answer
-  #- inform_fourth_answer
-  #- inform_fifth_answer
-  #- inform_sixth_answer
-  #- inform_seventh_answer
-  #- inform_eighth_answer
-  #- inform_ninth_answer
-  #- inform_tenth_answer
-  #- inform_eleventh_answer
-  #- inform_thirteenth_answer
-  #- inform_fourteenth_answer
-  #- inform_fifteenth_answer
-  #- inform_sixteenth_answer
-  #- inform_seventeenth_answer
-  #- inform_eighteenth_answer
-  #- inform_nineteenth_answer
+  - inform_answer
   - answer_to_initial_question
 
 entities:
