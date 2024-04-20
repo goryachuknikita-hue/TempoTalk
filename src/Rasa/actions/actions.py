@@ -9,7 +9,9 @@ from rasa_sdk import Action
 from rasa_sdk.events import SlotSet
 import random
 
+# this class contains handles the receiving and sending of questions to the frontend of the chatbot
 class ActionAskRandomQuestion(Action):
+    # all 20 questions are contained into this array
     questions = {
         "What is the first thing you do in the morning?": "inform_answer",
         "What do you usually like to do while listening to music?":"inform_answer",
@@ -32,11 +34,14 @@ class ActionAskRandomQuestion(Action):
         "How would you describe your mood for the past week?": "inform_answer"
     }
 
+
+    # function returns the ask_random_questions action as described in the rules
     def name(self):
         return "action_ask_random_questions"
 
     def run(self, dispatcher, tracker, domain):
   
+        # tracker which holds the asked questions for the purpose of preventing questions from being asked twice per session
         asked_questions = tracker.get_slot('asked_questions') or []
 
         available_questions = {q: i for q, i in ActionAskRandomQuestion.questions.items() if q not in asked_questions}

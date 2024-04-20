@@ -1,5 +1,7 @@
 version: "3.1"
 
+
+# this file handles the stories (i.e. the series of events) for the chatbot to follow
 stories:
 
 - story: Complete question sequence

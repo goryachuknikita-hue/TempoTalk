@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- This is the HTML page for our TempoTalk webapp. 
+It is the main way through which the user interacts with the chatbot.-->
 <head>
     <meta charset="UTF-8">
     <title>Chat with TempoTalk</title>
@@ -8,6 +10,8 @@
     <link rel="stylesheet" href="static\css\style.css?{ % now "U" % }">
 </head>
 <body>
+    <!-- The main body contains a simplistic view consisting of the main chat window, the application title along with a custom made logo, and a pop up to help new users understand how to use TempoTalk best
+    help with the structure of the page and chat interface: https://www.scaler.com/topics/chat-interface-project-css/ -->
     <h2>TempoTalk</h2>
     <button id="helpButton" onclick= "togglePopup()"> Need help? Click me!</button>
     <img id="logo" src="static\temp logo.png" alt="TempoTalk">
@@ -24,6 +28,7 @@
             <p>That's all you need to know, we hope you enjoy your time with TempoTalk!</p>
         </div> 
 
+        <!-- the contain div holds the chat window, where all messages will be displayed, and the input bar where users will be writing their responses-->
     <div id="contain">
         <div id="response"> 
         </div>
@@ -35,10 +40,13 @@
    
 
     <script>
+        // establishing global variables
         var recLimit = 0;
         var questions_asked = 0;
         var inputField = document.getElementById('userInput');
 
+        // adding event listener to show typing animation for when the user types in the text input
+        //https://www.w3schools.com/jsref/tryit.asp?filename=tryjsref_onclick_addeventlistener
         inputField.addEventListener("input", function(){
             var textBox = inputField.value;
             if (textBox !== ""){
@@ -55,6 +63,8 @@
             }
         });
 
+        // adding event for when the user presses enter to activate the send button
+        // https://www.w3schools.com/howto/howto_js_trigger_button_enter.asp#gsc.tab=0&gsc.q=clear%20input%20field
         inputField.addEventListener("keypress", function(event) {
             if (event.key === 'Enter'){
                 event.preventDefault();
@@ -63,7 +73,7 @@
             }
         });
         
-
+        // this is the main function which handles the sending of messages on both the user and bot side
         function sendMessage() {
             var userInput = document.getElementById('userInput').value;
             var sendButton = document.getElementById('sendButton');
@@ -71,12 +81,13 @@
             inputField.value = "";
             
             // creating div and paragraph elements to contain the user response
-
+            // the reason for creating bot div and paragraph elements for responses is to allow for greater control over the style i.e. being able to separate the entities when using the stylesheet
             var userResponse = document.createElement("div");
             userResponse.setAttribute("id", "usr-msg")
 
             var userPara = document.createElement("p");
             userPara.setAttribute("id", "userRes");
+            // taking the user input and creating a text node to hold its value, which will be appended to paragraph element
             var UserTextNode = document.createTextNode(userInput);
             userPara.appendChild(UserTextNode);
            
@@ -88,19 +99,16 @@
             
             document.getElementById('response').appendChild(userResponse);;
             
-            
-            //$.post('/chat/', { message: userInput }, function(data) {
-            //    console.log(data)
-            //    document.getElementById('response').innerHTML += "<br>Bot: " + data[0].text;
-            //    inputField.disabled = false;
-            //    sendButton.disabled = false;
-            //});
+            // while the bot model is loading, bot typing animation is displayed
+            // https://codepen.io/matthewfortier/pen/JNQwGQ used to help create the typing animation nodes
             showBotTyping();
 
+            // taking the user input and using the huggingFace emotion recognititon model to identify user mood
             $.get('/analyze_emotion/', { text: userInput}, function(emotionData) {
-                var emotion = emotionData.emotion;
+                var emotion = emotionData.moods[0].mood;
                 console.log(emotion);
 
+                // preparing an approporiate bot resopnse for the model
                 $.post('/chat/', { message: userInput }, function(data) {
                     questions_asked++;
                     var botResponse = document.createElement("div");
@@ -108,16 +116,20 @@
 
                     var botPara = document.createElement("p");
                     botPara.setAttribute("id", "botRes");
+
+                    // if there was an error when retrieving the bot response data, the bot will alert the user to reload the page
                     if(data.length === 0){
                         var botTextNode = document.createTextNode("I'm sorry, I didn't understand that. Could we reload the page and start again?");
                         inputField.disabled = true;
                         sendButton.disabled = true;
                     }
+                    // otherwise, we will extract the next bot response from the bot response data and append it to the bot response paragraph.
                     else{var botTextNode = document.createTextNode(data[0].text);}
                     botPara.appendChild(botTextNode);
                     botResponse.appendChild(botPara)
 
                     console.log(data)
+                    // it the questions_asked counter reached 4, enough questions have been asked and the bot will not extract songs best fitting the user's mood from its database.
                     if (questions_asked === 4) {
 
                             RecommendSongs();
@@ -126,7 +138,7 @@
                         
                     }
                     
-
+                    // while this is happening, the user should not be able to type into the input box, as sending more resopnses could interfere with the bot.
                     document.getElementById('response').appendChild(botResponse);
                     if(data.length === 0){
                         inputField.disabled = true;
@@ -140,7 +152,7 @@
                     autoScroll();
 
                     hideBotTyping();
-
+                    //in the event that the post function fails, the user will be notified
                 }).fail(function(xhr, textStatus, errorThrown) {
                     var botResponse = document.createElement("div");
                     botResponse.setAttribute("id", "bot-msg");
@@ -168,7 +180,6 @@
                 botResponse.setAttribute("id", "botRes");
                 var botTextNode = document.createTextNode("Emotion analysis failed, please try again.");
                 botResponse.appendChild(botTextNode);
-                // botResponse.appendChild(breaker);
 
                 // Handle the error if emotion analysis fails
                 document.getElementById('response').appendChild(botResponse);
@@ -184,23 +195,25 @@
             
         }
 
-
+        // this functions handles the extraction and formatting of the songs recommended by the chatbot
         function FinalResults(links){
             const filtered = [];
 
-
+            // the song data is returned as an object containing an object array. as such, the function needs to make use of more than one for loop
             Object.entries(links).forEach(link => {
                 const [name, obj] = link;
-
+                // extracting the nested object arrays from the parent object and creating the div and paragraph to contain the song data to be displayed
                 var botResponse = document.createElement("div");
                 botResponse.setAttribute("id", "bot-msg");
                 var botPara = document.createElement("p");
                 botPara.setAttribute("id", "SongRes");
                 
+                // for testing purposes, the songs will be logged on the webpage console when the function is called
                 console.log(name);
                 Object.entries(obj).reverse().forEach(entry =>{
                     const [objkey, value] = entry;
                         
+                    // from the song url, we extract the song and artist names along with the spotify link to the song
                         if (objkey === "song_url"){filtered.push(value)
                             var naa = document.createTextNode(name);
                             var nodeLink = document.createElement("a");
@@ -212,6 +225,7 @@
                             botPara.appendChild(nodeLink);
                         };
                         
+                    // from the image url, we extract the album cover of the song, this is available as the songs are taken from Spotify, which displays the album covers for all songs
                         if (objkey === "image_url"){
                             var picture = document.createElement("img");
                             picture.src = value;
@@ -232,6 +246,9 @@
             });
         }
 
+        // this function handles the creation and dispach of the reload and more song buttons
+        // these are called immediately following the sending of the song Recommendations
+        // these buttons can reload the page and give the user another batch of song recommendations respectively
         function FinishButtons(){
             var botResponse = document.createElement("div");
             botResponse.setAttribute("id", "bot-msg");
@@ -256,6 +273,8 @@
 
         }
 
+        // the RecMore function handles the recommendation of more songs brought upon from the MoreSong button
+        // to avoid the exhaustion of the song database, there is a limit to how many times the button can be used for more recommendations
         function RecMore(){
             recLimit++;
             if (recLimit < 3){
@@ -269,6 +288,7 @@
             }
         }
 
+        // this function handles the calling of the song database and the compilation of a song list based off the user's perceived mood
         function RecommendSongs(){
             $.get('/get_database_songs/', function(Recommendations) {
                 console.log('Song Recommendations:', Recommendations);
@@ -306,11 +326,13 @@
             
         }
         
+        // autoScroll scrolls down to display the full height of the newest added element to the response div
         function autoScroll(){
             var chatDisplay = $('#response');
             chatDisplay.scrollTop(chatDisplay.prop("scrollHeight"));
         }
 
+        // these typing functions handle the display of the typing animations for the user and bot responses
         function showBotTyping(){
             var typeBubble = document.createElement("span");
             typeBubble.setAttribute("id", "typingBot")
@@ -340,6 +362,7 @@
             }
         }
 
+        // this function toggles the popup with the how-to information for new users
         function togglePopup(){
             
             if(document.getElementById("popup").style.display === "block"){
@@ -359,7 +382,6 @@
                 botResponse.setAttribute("id", "botRes");
                 var botTextNode = document.createTextNode(data[0].text);
                 botResponse.appendChild(botTextNode);
-                // botResponse.appendChild(breaker);
 
                 document.getElementById('response').appendChild(botResponse);
             }).fail(function() {
@@ -367,7 +389,6 @@
                 var botResponse = document.createElement("p");
                 botResponse.setAttribute("id", "botRes");
                 var botTextNode = document.createTextNode("Failed to get a response.");
-                // botResponse.appendChild(breaker);
                 botResponse.appendChild(botTextNode);
                 
 
@@ -376,15 +397,7 @@
         }
 
         $(window).on('load', function() {
-            //$.ajax({
-            //    url: '/reset_moods/',
-            //    type: 'GET',
-            //    success: function(response) {
-            //        console.log('Moods reset successfully');
-            //    },
-            //    error: function(xhr, status, error) {
-            //        console.error('Error resetting moods:', error);
-             //   }
+
              triggerRule('open');
             });
     </script>

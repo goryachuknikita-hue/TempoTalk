@@ -1,5 +1,6 @@
 version: "3.1"
 
+# this file contains the intents and expected responses for all questions, including the initial question asked
 nlu:
 - intent: open
   examples: |
@@ -18,6 +19,7 @@ nlu:
     - good afternoon
     - /greet
 
+# this intent is for the initial "How was your day today?" question
 - intent: answer_to_initial_question
   examples: |
     - My [day](time) was [good](emotion).
@@ -39,7 +41,7 @@ nlu:
     - "Had a tough morning with personal issues, but [work](activity) went [surprisingly](intensity) well, so it balanced out."
     - "It was a rollercoaster of a day, ups and downs from [start to finish](time)."
 
-
+# this intent contains example answers for all 20 questions. they are separated by a extra space to differenciate between the questions.
 - intent: inform_answer
   examples: |
 

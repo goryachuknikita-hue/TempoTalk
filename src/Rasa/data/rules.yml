@@ -1,28 +1,22 @@
 version: "3.1"
 
+# this file handles the rules, intents and expected actions for the chatbot
 rules:
-#  - rule: Ask second question after first question is answered
-#    steps:
-#    - intent: inform_first_answer 
-#    - action: utter_ask_second_question    
-  
-#  - rule: Ask third question after second question is answered
-#    steps:
-#    - intent: inform_second_answer
-#    - action: utter_ask_third_question
 
+  # This is the intent that triggers the random question flow
   - rule: Start random questions
     conversation_start: true
     steps:
-      - intent: open  # The intent that triggers the random question flow
+      - intent: open 
       - action: utter_initial_question
 
+  # this intent is for sending the initial question upon loading up the chat webpage
   - rule: After initial Question
     steps:
       - intent: answer_to_initial_question
       - action: action_ask_random_questions
 
-# Handle the answer to any random question
+# this intent handles the answer to any random question
   - rule: Handle answer to random question
     steps:
       - intent: inform_answer
