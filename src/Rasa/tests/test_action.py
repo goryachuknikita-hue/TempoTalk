@@ -2,6 +2,14 @@ import unittest
 from unittest.mock import Mock 
 from actions.actions import ActionAskRandomQuestion
 
+# These links and webpages were used for helping write the unit tests below and help understand Actions and Events.
+# https://rasa.com/docs/rasa/action-server/events/
+# https://rasa.com/docs/rasa/custom-actions
+# https://rasa.com/docs/action-server/sdk-tracker/
+# https://pytest-with-eric.com/mocking/pytest-mock-multiple-return-values/
+# https://stackoverflow.com/questions/59199338/rasa-getting-slot-value-for-use-in-custom-action
+# https://kapeli.com/cheat_sheets/Python_unittest_Assertions.docset/Contents/Resources/Documents/index
+
 class TestActionAskRandomQuestions(unittest.TestCase):
 
     def setUp(self):
