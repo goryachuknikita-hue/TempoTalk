@@ -1,6 +1,4 @@
-<!--
-The video walk through is [here](FIX-ME).
--->
+The video walk through is: https://drive.google.com/file/d/12FXZK3owGQSfow4ObhFh6Fq-tuknZEbN/view?usp=sharing.
 
 Instructions:
 
