@@ -1,5 +1,9 @@
 from django.db import models
 
+# These are Classes and models for out Postgress Database.
+# We set it so that Django doesn't manage the database and its entiries since we were managing within postgres.
+# This is set in class Meta.
+
 class Mood(models.Model):
     name = models.CharField(max_length=255)
 
